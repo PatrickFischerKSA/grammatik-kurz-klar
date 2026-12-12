@@ -1,5 +1,7 @@
 # Grammatik · kurz & klar
 
+[Übung direkt starten](https://patrickfischerksa.github.io/grammatik-kurz-klar/)
+
 Sehr kurze Übung nach den Themen der bereitgestellten Grammatikvorlage: **6 Kernaufgaben, bei Fehlern höchstens 2 Transferfragen**. Richtzeit: 3–5 Minuten, ohne Zeitlimit.
 
 Zusätzlich gibt es einen separat startbaren Übungsblock (ca. 7–10 Minuten):
