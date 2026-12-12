@@ -57,12 +57,68 @@ const verbSeries=[
  {context:'Die Gäste sagen: «Wir kommen später.» → Die Gäste sagen, sie ___ später.',instruction:'Die Form «sie kommen» wäre im Konjunktiv I gleich wie im Indikativ. Wähle die eindeutige Ersatzform in der indirekten Rede.',fields:[selectField('Ersatz für den nicht unterscheidbaren Konjunktiv I','kämen',['kamen','kämen','kommen'],'«Kämen» ist Konjunktiv II. Hier dient es als eindeutige Ersatzform in der indirekten Rede und bedeutet nicht automatisch Unwirklichkeit.')]}]}
 ];
 
+
+const pronounChoices=['Personalpronomen','Possessivpronomen','Reflexivpronomen','Demonstrativpronomen','Relativpronomen','Interrogativpronomen','Indefinitpronomen'];
+const caseChoices=['Nominativ','Genitiv','Dativ','Akkusativ'];
+const pronounField=(label,answer,why)=>selectField(label,answer,pronounChoices,why);
+const caseField=(label,answer,why)=>selectField(label,answer,caseChoices,why);
+const pronounSeries=[
+ {id:'pronomenarten',group:'pronouns',label:'P1 · Pronomenarten',title:'Sieben Pronomenarten erkennen',goal:'Personal · Possessiv · Reflexiv · Demonstrativ · Relativ · Interrogativ · Indefinit',minutes:'2–3',rule:'Frage nach der Aufgabe des Wortes: Person, Zugehörigkeit, Rückbezug, Hinweis, Relativsatz, Frage oder unbestimmte Angabe. Auch Begleiter wie «mein» werden hier als Possessivpronomen bezeichnet.',steps:[
+ {context:'Sie liest mein Buch.',instruction:'Bestimme die Pronomenart der beiden genannten Wörter. «Mein» wird hier als Possessivpronomen in begleitender Funktion eingeordnet.',fields:[
+ pronounField('«Sie»','Personalpronomen','«Sie» steht für eine Person. Personalpronomen sind zum Beispiel ich, du, er, sie, es, wir, ihr.'),
+ pronounField('«mein»','Possessivpronomen','«Mein» drückt eine Zugehörigkeit aus: Das Buch gehört zu mir. Es begleitet hier das Nomen «Buch».')]},
+ {context:'Mara freut sich. Dieses nehme ich.',instruction:'Bestimme die genannten Pronomen. Der zweite Satz weist auf einen zuvor genannten Gegenstand hin.',fields:[
+ pronounField('«sich»','Reflexivpronomen','«Sich» bezieht sich auf das Subjekt Mara zurück: Mara freut sich.'),
+ pronounField('«Dieses»','Demonstrativpronomen','«Dieses» weist gezielt auf einen Gegenstand hin. Es ist hier ein hinweisendes Pronomen.')]},
+ {context:'Der Mann, der winkt, ist mein Onkel. Wer kennt ihn?',instruction:'Bestimme «der» direkt vor «winkt» und das Fragewort «Wer».',fields:[
+ pronounField('«der» vor «winkt»','Relativpronomen','Dieses «der» leitet den Relativsatz «der winkt» ein und bezieht sich auf «der Mann». Es ist kein Artikel vor einem Nomen.'),
+ pronounField('«Wer»','Interrogativpronomen','«Wer» fragt nach einer Person. Es ist ein Fragepronomen.')]},
+ {context:'Jemand hat angerufen.',instruction:'Bestimme die Pronomenart von «Jemand».',fields:[
+ pronounField('«Jemand»','Indefinitpronomen','«Jemand» bezeichnet eine nicht näher bestimmte Person: unbestimmtes oder Indefinitpronomen.')]}]},
+ {id:'vier-faelle',group:'pronouns',label:'P2 · Kasus',title:'Die vier Fälle bestimmen',goal:'Nominativ · Genitiv · Dativ · Akkusativ im Satz',minutes:'2',rule:'Frage mit dem Satz: Wer oder was? Nominativ. Wessen? Genitiv. Wem? Dativ. Wen oder was? Akkusativ. Präpositionen wie «mit» verlangen einen bestimmten Fall.',steps:[
+ {context:'Der Hund schläft neben dem Sofa.',instruction:'Bestimme nur den Fall der Wortgruppe «der Hund».',fields:[
+ caseField('«der Hund»','Nominativ','Wer oder was schläft? Der Hund. Er ist hier das Subjekt und steht im Nominativ.')]},
+ {context:'Das Halsband des Hundes ist rot.',instruction:'Bestimme den Fall der Wortgruppe «des Hundes».',fields:[
+ caseField('«des Hundes»','Genitiv','Wessen Halsband ist rot? Das Halsband des Hundes. Die Zugehörigkeit steht hier im Genitiv.')]},
+ {context:'Ich gehe mit dem Hund spazieren.',instruction:'Bestimme den Fall der Wortgruppe «dem Hund».',fields:[
+ caseField('«dem Hund»','Dativ','Die Präposition «mit» verlangt den Dativ: mit wem? Mit dem Hund.')]},
+ {context:'Ich sehe den Hund.',instruction:'Bestimme den Fall der Wortgruppe «den Hund».',fields:[
+ caseField('«den Hund»','Akkusativ','Wen oder was sehe ich? Den Hund. «Sehen» verlangt hier ein Akkusativobjekt.')]}]},
+ {id:'pronomen-kasus',group:'pronouns',label:'P3 · Kombinieren',title:'Pronomenart und Fall zusammen',goal:'Dasselbe Wort nach Art und Kasus bestimmen',minutes:'2–3',rule:'Bestimme zwei Dinge getrennt: Die Pronomenart sagt, welche Aufgabe das Wort hat. Der Kasus ergibt sich aus seiner Rolle im konkreten Satz.',steps:[
+ {context:'Niemand kennt die Antwort.',instruction:'Bestimme Art und Fall von «Niemand».',fields:[
+ pronounField('Pronomenart von «Niemand»','Indefinitpronomen','«Niemand» bezeichnet keine bestimmte Einzelperson: Es ist ein Indefinitpronomen.'),
+ caseField('Fall von «Niemand»','Nominativ','Wer kennt die Antwort? Niemand. Das Subjekt steht hier im Nominativ.')]},
+ {context:'Ich sehe dich.',instruction:'Bestimme Art und Fall von «dich».',fields:[
+ pronounField('Pronomenart von «dich»','Personalpronomen','«Dich» ist eine Form des Personalpronomens «du». Es bezieht sich hier nicht auf das Subjekt «ich» zurück.'),
+ caseField('Fall von «dich»','Akkusativ','Wen sehe ich? Dich. «Dich» ist Akkusativ, «dir» wäre Dativ.')]},
+ {context:'Du hilfst mir.',instruction:'Bestimme Art und Fall von «mir».',fields:[
+ pronounField('Pronomenart von «mir»','Personalpronomen','«Mir» ist eine Form des Personalpronomens «ich». Das Subjekt ist hier «du»; daher liegt kein Rückbezug auf das Subjekt vor.'),
+ caseField('Fall von «mir»','Dativ','Wem hilfst du? Mir. Das Verb «helfen» verlangt den Dativ.')]},
+ {context:'Wessen Tasche ist das?',instruction:'Bestimme Art und Fall des Fragepronomens «Wessen».',fields:[
+ pronounField('Pronomenart von «Wessen»','Interrogativpronomen','«Wessen» fragt nach einer Zugehörigkeit und ist ein Interrogativpronomen.'),
+ caseField('Fall von «Wessen»','Genitiv','«Wessen?» ist die Genitivfrage. «Wessen» steht daher im Genitiv, unabhängig vom Fall des Nomens «Tasche».')]}]},
+ {id:'pronomen-fallen',group:'pronouns',label:'P4 · Genau hinschauen',title:'Ähnliche Formen unterscheiden',goal:'Artikel oder Pronomen? Bezug und Fall im Kontext',minutes:'3',rule:'Die Form allein reicht oft nicht: «ihr» kann Personal- oder Possessivpronomen sein. Beim Relativpronomen bestimmt der Relativsatz den Fall, nicht der Fall des Bezugswortes.',steps:[
+ {context:'Die Frau, der ich danke, lächelt.',instruction:'Bestimme Art und Fall von «der» im Relativsatz. Das Bezugswort ist «die Frau».',fields:[
+ pronounField('Pronomenart von «der»','Relativpronomen','«Der» leitet den Relativsatz ein und bezieht sich auf «die Frau».'),
+ caseField('Fall von «der»','Dativ','Wem danke ich? Der Frau. «Danken» verlangt Dativ. Das Bezugswort «die Frau» steht im Hauptsatz zwar im Nominativ, doch das legt den Fall im Relativsatz nicht fest.')]},
+ {context:'Ich danke ihr. Ihr Bruder lächelt.',instruction:'Bestimme die Art von «ihr» in beiden Sätzen. Beachte, ob es allein steht oder eine Zugehörigkeit ausdrückt.',fields:[
+ pronounField('«ihr» in «Ich danke ihr»','Personalpronomen','Hier steht «ihr» für eine Person: Wem danke ich? Ihr. Es ist ein Personalpronomen im Dativ.'),
+ pronounField('«Ihr» in «Ihr Bruder»','Possessivpronomen','Hier bezeichnet «ihr» die Zugehörigkeit des Bruders zu einer Person. Es begleitet das Nomen und ist in diesem Lernmodell ein Possessivpronomen.')]},
+ {context:'Ich wasche mich. Ich wasche mir die Hände.',instruction:'Beide genannten Wörter sind Reflexivpronomen. Bestimme ihren jeweiligen Fall.',fields:[
+ caseField('Fall von «mich»','Akkusativ','Wen wasche ich? Mich. Das Reflexivpronomen ist hier das Akkusativobjekt.'),
+ caseField('Fall von «mir»','Dativ','Wem wasche ich die Hände? Mir. «Die Hände» ist bereits das Akkusativobjekt; «mir» steht im Dativ.')]},
+ {context:'Der Mann, der winkt, kommt näher.',instruction:'Unterscheide das erste «Der» vor «Mann» vom zweiten «der» vor «winkt».',fields:[
+ selectField('Erstes «Der» vor «Mann»','Artikel',['Artikel','Relativpronomen','Demonstrativpronomen'],'Das erste «Der» begleitet direkt das Nomen «Mann»: bestimmter Artikel. Artikel werden hier als eigene Wortart behandelt.'),
+ selectField('Zweites «der» vor «winkt»','Relativpronomen',['Artikel','Relativpronomen','Demonstrativpronomen'],'Das zweite «der» steht für den Mann und leitet einen Relativsatz ein. Es begleitet kein Nomen und ist ein Relativpronomen.')]}]}
+];
+verbSeries.push(...pronounSeries);
+
 const seriesState=new Map();
 let activeSeries=null,seriesQueue=[],seriesIndex=0,seriesFields=[],seriesAnswers=[],seriesRetry=false;
 const viewIds=['intro','exercise','extra','summary','series','series-result'];
 function showSeriesView(id){viewIds.forEach(view=>$(view).hidden=view!==id);}
 function el(tag,content,className){const element=document.createElement(tag);if(content!==undefined)element.textContent=content;if(className)element.className=className;return element;}
-function renderLandscape(){const grid=$('series-grid');grid.replaceChildren();verbSeries.forEach((series,i)=>{const card=el('article',undefined,'series-card');card.append(el('p',`Lernziel ${i<3?'1':i===3?'2':i===4?'3':i===5?'4':i===6?'5':'6'} · ${series.minutes} Min.`,'eyebrow'),el('h2',`${i+1}. ${series.title}`),el('p',series.goal));const result=seriesState.get(series.id);card.append(el('p',result?`Bearbeitet: ${result.correct}/${result.total} Eingaben beim ersten Versuch${result.retry!==undefined?` · Wiederholung: ${result.retry}/${result.retryTotal}`:''}`:`${series.steps.length} kleine Aufgaben · noch offen`,'series-state'));const button=el('button',result?'Erneut üben →':'Serie starten →','primary');button.type='button';button.dataset.series=series.id;button.addEventListener('click',()=>startSeries(series.id));card.append(button);grid.append(card);});$('landscape-status').textContent=`${seriesState.size} von ${verbSeries.length} Verbserien bearbeitet · Ergebnisse bleiben bis zum Neuladen.`;}
+function renderLandscape(){const grid=$('series-grid'),pronounGrid=$('pronoun-grid');grid.replaceChildren();pronounGrid.replaceChildren();verbSeries.forEach((series,i)=>{const card=el('article',undefined,'series-card');card.append(el('p',`${series.label||('Lernziel '+(i<3?'1':i===3?'2':i===4?'3':i===5?'4':i===6?'5':'6'))} · ${series.minutes} Min.`,'eyebrow'),el('h2',series.group==='pronouns'?series.title:`${i+1}. ${series.title}`),el('p',series.goal));const result=seriesState.get(series.id);card.append(el('p',result?`Bearbeitet: ${result.correct}/${result.total} Eingaben beim ersten Versuch${result.retry!==undefined?` · Wiederholung: ${result.retry}/${result.retryTotal}`:''}`:`${series.steps.length} kleine Aufgaben · noch offen`,'series-state'));const button=el('button',result?'Erneut üben →':'Serie starten →','primary');button.type='button';button.dataset.series=series.id;button.addEventListener('click',()=>startSeries(series.id));card.append(button);(series.group==='pronouns'?pronounGrid:grid).append(card);});$('landscape-status').textContent=`${seriesState.size} von ${verbSeries.length} Serien bearbeitet · Ergebnisse bleiben bis zum Neuladen.`;}
 function startSeries(id,retry=false){activeSeries=verbSeries.find(s=>s.id===id);seriesRetry=retry;seriesIndex=0;const previous=seriesAnswers;seriesAnswers=[];seriesQueue=retry?activeSeries.steps.map((step,stepIndex)=>({...step,original:stepIndex,fields:step.fields.filter((field,fieldIndex)=>previous.some(a=>a.step===stepIndex&&a.field===fieldIndex&&!a.ok)).map(field=>({...field,original:step.fields.indexOf(field)}))})).filter(step=>step.fields.length):activeSeries.steps.map((step,i)=>({...step,original:i,fields:step.fields.map((f,j)=>({...f,original:j}))}));showSeriesView('series');renderSeriesStep();}
 function renderSeriesStep(){const step=seriesQueue[seriesIndex];seriesFields=[];$('series-label').textContent=activeSeries.title;$('series-title').textContent=seriesRetry?'Wende die Regel noch einmal an.':`Aufgabe ${seriesIndex+1}`;$('series-context').textContent=step.context;$('series-instruction').textContent=step.instruction;$('series-position').textContent=`${seriesIndex+1} von ${seriesQueue.length}`;$('series-mode').textContent=seriesRetry?'Fehler gezielt wiederholen':'Erster Versuch';$('series-progress').max=seriesQueue.length;$('series-progress').value=seriesIndex;$('series-notice').textContent='';$('series-next').hidden=true;$('series-check').hidden=false;$('series-fields').replaceChildren();step.fields.forEach(field=>{const row=el('div',undefined,'series-entry'),id=`series-input-${seriesFields.length}`,label=el('label',field.label);label.htmlFor=id;const input=document.createElement(field.choices?'select':'input');input.id=id;if(field.choices){input.append(new Option('Bitte auswählen …',''));field.choices.forEach(value=>input.append(new Option(value,value)));}else{input.autocomplete='off';input.spellcheck=false;}const feedback=el('p',undefined,'field-feedback');feedback.id=id+'-feedback';feedback.setAttribute('role','status');input.setAttribute('aria-describedby',feedback.id);row.append(label,input,feedback);$('series-fields').append(row);const state={...field,input,feedback,done:false};seriesFields.push(state);input.addEventListener('change',()=>checkSeriesField(state));input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!field.choices){event.preventDefault();checkSeriesField(state);if(state.done){const next=seriesFields.find(f=>!f.done);if(next)next.input.focus();else $('series-next').focus();}}});});$('series-title').focus();}
 function seriesNormalise(value){return normalise(value).replace(/ß/g,'ss');}

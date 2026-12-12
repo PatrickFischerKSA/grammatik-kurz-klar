@@ -4,7 +4,22 @@
 
 Kurze, einzeln startbare Übungsserien mit Sofortkorrektur und Fehlererklärungen. Die Lernlandschaft deckt alle sechs Lernziele des bereitgestellten Lernzielbildes ab. Jede neue Serie dauert etwa **2–4 Minuten**; es gibt kein Zeitlimit und keine Pflicht, alle Serien hintereinander zu bearbeiten.
 
-## Lernziele und Serien
+## Neu: Pronomen und Fälle
+
+Die vier neuen Serien stehen oben in der Lernlandschaft, jeweils ca. 2–3 Minuten:
+
+| Serie | Bestimmungsaufgaben | Einzeleingaben |
+| --- | --- | --- |
+| P1: Sieben Pronomenarten erkennen | Personal-, Possessiv-, Reflexiv-, Demonstrativ-, Relativ-, Interrogativ- und Indefinitpronomen | 7 |
+| P2: Die vier Fälle bestimmen | Nominativ, Genitiv, Dativ, Akkusativ an klar benannten Wortgruppen | 4 |
+| P3: Pronomenart und Fall zusammen | Unbestimmtes Subjekt, Personalpronomen als Objekte, Genitivfrage «wessen» | 8 |
+| P4: Ähnliche Formen unterscheiden | Fall im Relativsatz; Personal-/Possessivpronomen «ihr»; Reflexivpronomen im Akkusativ/Dativ; Artikel/Relativpronomen «der» | 8 |
+
+Die Pronomenart und der Fall werden getrennt geprüft und erklärt. Insbesondere legt der Fall des Bezugswortes nicht den Fall eines Relativpronomens fest. Possessive Begleiter wie «mein Buch» werden im verwendeten schulischen Modell als Possessivpronomen bezeichnet; Artikel bleiben wie bisher eine eigene Wortart.
+
+Die 4 neuen Serien ergänzen die 9 Verbserien zu **13 Serien mit 42 Aufgabenseiten und 78 Einzeleingaben**. Fehlerwiederholung und Erstversuchsergebnis funktionieren auch für die neuen Bestimmungsaufgaben.
+
+## Lernziele und Verbserien
 
 | Lernziel | Serie | Umfang |
 | --- | --- | --- |
@@ -18,7 +33,7 @@ Kurze, einzeln startbare Übungsserien mit Sofortkorrektur und Fehlererklärunge
 | Konjunktiv I bilden und anwenden | 8. Konjunktiv I: berichten | 4 Formen, direkte → indirekte Rede und Vergangenheit |
 | Konjunktiv II bilden und anwenden | 9. Konjunktiv II: Möglichkeiten | 4 Formen; irreale Gegenwart und Vergangenheit, Ersatzform in indirekter Rede |
 
-Insgesamt **9 neue Serien mit 26 Aufgabenseiten und 51 Einzeleingaben**. Die Zuordnung zu den sechs Lernzielen steht auch auf der Startseite. Die Aufgaben sind eigenständig formuliert; die Bilder der Vorlagen werden nicht veröffentlicht. Abdeckung bedeutet, dass jedes genannte Lernziel geübt wird, nicht dass jede mögliche Verbform und Ausnahme geprüft wird.
+Die neun Verbserien enthalten **26 Aufgabenseiten und 51 Einzeleingaben**. Die Zuordnung zu den sechs Lernzielen steht auch auf der Startseite. Die Aufgaben sind eigenständig formuliert; die Bilder der Vorlagen werden nicht veröffentlicht. Abdeckung bedeutet, dass jedes genannte Lernziel geübt wird, nicht dass jede mögliche Verbform und Ausnahme geprüft wird.
 
 ## Lernen und Korrigieren
 
@@ -51,8 +66,8 @@ Die Dateien `index.html`, `verbserien.js`, `README.md` und `.nojekyll` liegen im
 ## Technik und Prüfung
 
 - `index.html`: Oberfläche und bisherige Übungen (`tasks`, `extraTasks`).
-- `verbserien.js`: neun neue Serien (`verbSeries`), Lernübersicht, Korrektur und Fehlerwiederholung.
+- `verbserien.js`: neun Verbserien und vier Pronomen-/Kasusserien (`verbSeries`, `pronounSeries`), Lernübersicht, Korrektur und Fehlerwiederholung.
 - Ergebniszustand nur im Arbeitsspeicher; keine Cookies, Analysewerkzeuge oder dauerhafte Speicherung.
 - Tastaturbedienung mit Tab/Enter; Rückmeldungen über Statusregionen; Lösungen zusätzlich mit Text und Symbolen gekennzeichnet.
 
-Geprüft im Browser: alle 51 neuen Eingaben, fehlerfreie Durchgänge, Fehlerrückmeldungen, leere Eingaben, selektive Fehlerwiederholung, Erhalt der Erstversuchsergebnisse, Navigation und Darstellung bei 375 px Breite. Bestehender Kurzcheck und Zusatzübungen werden separat auf ihre bisherigen Abläufe geprüft.
+Geprüft im Browser: alle 78 Eingaben der 13 Serien, fehlerfreie Durchgänge, Fehlerrückmeldungen, leere Eingaben, selektive Fehlerwiederholung, Erhalt der Erstversuchsergebnisse, Navigation und Darstellung bei 375 px Breite. Die neuen Pronomen- und Kasusserien wurden zusätzlich mit einem unabhängigen Lösungsschlüssel und einer gezielten Dativfehler-Wiederholung geprüft. Bestehender Kurzcheck und Zusatzübungen werden separat auf ihre bisherigen Abläufe geprüft.
