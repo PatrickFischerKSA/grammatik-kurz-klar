@@ -1,43 +1,58 @@
 # Grammatik · kurz & klar
 
-[Übung direkt starten](https://patrickfischerksa.github.io/grammatik-kurz-klar/)
+[Lernlandschaft direkt öffnen](https://patrickfischerksa.github.io/grammatik-kurz-klar/)
 
-Sehr kurze Übung nach den Themen der bereitgestellten Grammatikvorlage: **6 Kernaufgaben, bei Fehlern höchstens 2 Transferfragen**. Richtzeit: 3–5 Minuten, ohne Zeitlimit.
+Kurze, einzeln startbare Übungsserien mit Sofortkorrektur und Fehlererklärungen. Die Lernlandschaft deckt alle sechs Lernziele des bereitgestellten Lernzielbildes ab. Jede neue Serie dauert etwa **2–4 Minuten**; es gibt kein Zeitlimit und keine Pflicht, alle Serien hintereinander zu bearbeiten.
 
-Zusätzlich gibt es einen separat startbaren Übungsblock (ca. 7–10 Minuten):
+## Lernziele und Serien
 
-- Zwei kurze Sätze: alle 13 Wörter mit Buchstaben bestimmen, mit sichtbarer Legende (N = Nomen, V = Verb, A = Adjektiv, R = Artikel, P = Pronomen, T = Partikel).
-- Zwei Fehlersätze als ganze Sätze korrigieren.
-- Eine Deklinationsübung mit zwei Formen.
-- Fünf Adjektive jeweils im Komparativ und Superlativ.
-- Fünf weitere Komparativentscheidungen mit oder ohne Umlaut: klug, grob, krumm, schlau, mager.
+| Lernziel | Serie | Umfang |
+| --- | --- | --- |
+| Verben im Text nach Person, Numerus, Tempus, Handlungsart und Modus bestimmen | 1. Verben im Text bestimmen | 3 kurze Textstellen, jeweils 5 Merkmale |
+| Alle sechs Zeitformen bestimmen | 2. Alle sechs Zeitformen erkennen | Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Futur II |
+| Indikativ, Konjunktiv und Imperativ unterscheiden | 3. Die vier Modi unterscheiden | 4 Formen im Satzkontext |
+| Zeitfolge anwenden und Fehler verbessern | 4. Zeitfolge anwenden & verbessern | Vorzeitigkeit, Fehlerkorrektur, Gleichzeitigkeit |
+| Partizip Präsens und Partizip Perfekt bilden | 5. Beide Partizipien bilden | 6 Formen, einschliesslich starker Verben und Ausnahmen |
+| Verben richtig konjugieren | 6. Verben passend konjugieren | 5 Formen in verschiedenen Personen, Zeiten und im Imperativ |
+| Aktiv ins Passiv und zurück umformen | 7. Aktiv ↔ Passiv umformen | 4 ganze Sätze; Präsens, Präteritum und Perfekt |
+| Konjunktiv I bilden und anwenden | 8. Konjunktiv I: berichten | 4 Formen, direkte → indirekte Rede und Vergangenheit |
+| Konjunktiv II bilden und anwenden | 9. Konjunktiv II: Möglichkeiten | 4 Formen; irreale Gegenwart und Vergangenheit, Ersatzform in indirekter Rede |
 
-Jede der 32 Einzeleingaben wird direkt geprüft. Buchstaben: sofort bei Eingabe; Texte: beim Verlassen oder mit Enter; Umlautentscheidungen: sofort bei Auswahl. Leere Felder zählen nicht als Fehler. Die Lösung und eine Erklärung erscheinen nach dem ersten Versuch. Der Zusatz hat eine eigene Auswertung und ist von Startseite und Kernabschluss erreichbar.
+Insgesamt **9 neue Serien mit 26 Aufgabenseiten und 51 Einzeleingaben**. Die Zuordnung zu den sechs Lernzielen steht auch auf der Startseite. Die Aufgaben sind eigenständig formuliert; die Bilder der Vorlagen werden nicht veröffentlicht. Abdeckung bedeutet, dass jedes genannte Lernziel geübt wird, nicht dass jede mögliche Verbform und Ausnahme geprüft wird.
 
-## Starten
+## Lernen und Korrigieren
 
-`index.html` im Browser öffnen. Keine Installation, keine Abhängigkeiten, kein Build. Funktioniert auch offline.
+- Eine Auswahl wird sofort geprüft; Texteingaben beim Verlassen des Feldes oder mit Enter.
+- Jede beantwortete Eingabe zeigt Lösung und Erklärung; leere Felder zählen nicht als Fehler.
+- Nach einer Serie erscheinen Ergebnis, Merksatz und Erklärungen zu gemachten Fehlern.
+- **Nur Fehler wiederholen** wiederholt genau die fehlerhaften Eingaben derselben Serie, ohne neue Aufgaben hinzuzufügen. Das Ergebnis des ersten Versuchs bleibt separat sichtbar. Eine weitere Wiederholung erfolgt nur durch bewusstes Neustarten der Serie.
+- Die Übersicht zeigt bearbeitete Serien und Treffer, ohne daraus einen dauerhaften Beherrschungsgrad abzuleiten.
+- Alle Ergebnisse bleiben nur bis zum Neuladen erhalten. Tipp für morgen: Regel aus dem Kopf erklären und einen eigenen Beispielsatz bilden.
 
-## Auf GitHub Pages veröffentlichen
+Freie Satzantworten haben bewusst enge, sichtbare Vorgaben (Satzanfang, Zeit, Nennung der handelnden Person). Gross-/Kleinschreibung, Leerraum, einfache Satzzeichen sowie ß/ss werden bei der Korrektur toleriert. Umlautunterschiede bleiben relevant. Bei «vom Gärtner» wird auch «von dem Gärtner» akzeptiert. Die Korrektur ist ein festgelegter Lösungsschlüssel, keine allgemeine KI-Bewertung beliebiger Formulierungen.
 
-1. Den Inhalt dieses Ordners in ein GitHub-Repository hochladen, sodass `index.html` im Hauptverzeichnis liegt.
-2. Im Repository unter **Settings → Pages → Build and deployment** die Option **Deploy from a branch** wählen.
-3. Den verwendeten Branch (meist `main`) und **/ (root)** wählen, speichern und nach der Bereitstellung den von GitHub angezeigten Link öffnen.
+## Bisherige Übungen
 
-## Lernprinzip
+Die bisherigen Übungen bleiben im selben Startbildschirm erreichbar:
 
-- Erst eine Entscheidung treffen, dann sofort die Lösung sehen.
-- Jede falsche Antwort erhält eine eigene Erklärung und eine konkrete grammatische Probe.
-- Die ersten zwei fehlerhaften Themen erhalten nach den Kernaufgaben je einen neuen Anwendungssatz. Keine endlose Wiederholung.
-- Der Abschluss zeigt die Treffer im ersten Versuch, den Transfer separat und Merksätze zu allen fehlerhaften Themen.
-- Tipp für den nächsten Tag: einen eigenen Satz aus dem Gedächtnis bilden.
+- **Gemischter Kurzcheck:** 6 Kernaufgaben, bei Fehlern höchstens 2 Transferfragen; ca. 3–5 Minuten.
+- **Zusatzübungen:** zwei Sätze mit vollständiger Wortartenbestimmung (13 Wörter), zwei Fehlersätze, eine Deklination, fünf Adjektivsteigerungen und fünf Umlautentscheidungen; 32 Einzeleingaben, ca. 7–10 Minuten.
 
-Die Aufgaben sind eigenständig formuliert. Sie greifen Wortarten, Kasus, Relativpronomen, Zeitfolge, Vorgangspassiv und Nominalisierung aus der Vorlage auf. Die Einheit ist bewusst eine Auswahl; die Adjektivdeklination und sämtliche sechs Zeitformen werden nicht vollständig geprüft. Handschriftliche Lösungen der Vorlage wurden nicht als verbindlicher Lösungsschlüssel übernommen.
+Wortarten werden mit Buchstaben eingegeben. Die sichtbare Legende unterscheidet Nomen (N), Verb (V), Adjektiv (A), Artikel (R), Pronomen (P) und Partikel (T). Präpositionen, Adverbien und Konjunktionen werden hier unter Partikel zusammengefasst. Adverbial gebrauchte Adjektive bleiben von der Wortart her Adjektive. Handschriftliche Lösungen der ursprünglichen Vorlage wurden nicht als verbindlicher Schlüssel übernommen.
 
-Die Wortart von adverbial gebrauchten Adjektiven wird von ihrer Satzfunktion unterschieden. Beim Dativ von «niemand» werden nur eindeutige flektierte Auswahlformen angeboten, da auch die endungslose Form möglich ist.
+## Lokal starten
 
-## Technik und Anpassung
+`index.html` im Browser öffnen und `verbserien.js` im selben Ordner lassen. Keine Installation, keine externen Ressourcen, keine Abhängigkeiten, kein Build. Funktioniert offline.
 
-Alles steht in `index.html`. Die Arrays `extraTasks` und der ergänzende Umlautblock enthalten die Zusatzaufgaben. Das Array `tasks` enthält Aufgaben, Antwortmöglichkeiten, Erklärungen und jeweils eine Transferfrage. `answer` ist der nullbasierte Index der richtigen Antwort. Die Transferauswahl ist auf zwei Themen begrenzt.
+## GitHub Pages
 
-Keine externen Ressourcen, Cookies, Analysewerkzeuge oder dauerhafte Ergebnisspeicherung. Neuladen setzt die Einheit zurück. Bedienbar mit Maus, Touch und Tab/Enter; Rückmeldungen werden über eine Live-Region ausgegeben.
+Die Dateien `index.html`, `verbserien.js`, `README.md` und `.nojekyll` liegen im Hauptverzeichnis. GitHub Pages veröffentlicht den Branch `main` aus `/ (root)`. Änderungen werden nach dem Push automatisch bereitgestellt.
+
+## Technik und Prüfung
+
+- `index.html`: Oberfläche und bisherige Übungen (`tasks`, `extraTasks`).
+- `verbserien.js`: neun neue Serien (`verbSeries`), Lernübersicht, Korrektur und Fehlerwiederholung.
+- Ergebniszustand nur im Arbeitsspeicher; keine Cookies, Analysewerkzeuge oder dauerhafte Speicherung.
+- Tastaturbedienung mit Tab/Enter; Rückmeldungen über Statusregionen; Lösungen zusätzlich mit Text und Symbolen gekennzeichnet.
+
+Geprüft im Browser: alle 51 neuen Eingaben, fehlerfreie Durchgänge, Fehlerrückmeldungen, leere Eingaben, selektive Fehlerwiederholung, Erhalt der Erstversuchsergebnisse, Navigation und Darstellung bei 375 px Breite. Bestehender Kurzcheck und Zusatzübungen werden separat auf ihre bisherigen Abläufe geprüft.
