@@ -249,75 +249,83 @@ renderLandscape();
 
 (() => {
  const pair=(sentence,word,type,reason,kasus,probe)=>({
-  sentence, fields:[pronounField('Art von «'+word+'»',type,reason),caseField('Fall von «'+word+'»',kasus,probe)]
+  sentence, fields:[pronounField('Pronomenart von «'+word+'»',type,reason),caseField('Fall von «'+word+'»',kasus,probe)]
  });
  const t=textField,s=selectField;
  const pages=[
  ['Pronomen im Satz',
- pair('Wem vertraut Nora?','Wem','Interrogativpronomen','Das Fragewort «Wem» fragt nach der Person, der Nora vertraut.','Dativ','Das Verb «vertrauen» verlangt den Dativ. Die Antwort könnte «ihrem Bruder» lauten.'),
+ pair('Wem vertraut Nora?','Wem','Interrogativpronomen','Mit «Wem» wird nach einer Person gefragt. Deshalb ist es ein Interrogativpronomen.','Dativ','Das Verb «vertrauen» verlangt den Dativ. Die Probe lautet «Nora vertraut ihrem Bruder.»'),
  pair('Nora packt die Tasche. Den Schlüssel behält sie.','sie','Personalpronomen','Das Pronomen «sie» steht für Nora.','Nominativ','Wer behält den Schlüssel? Sie. Das Subjekt steht hier hinter dem Verb.'),
- pair('Nora legt sich den Schal um.','sich','Reflexivpronomen','Das Pronomen verweist auf das Subjekt Nora zurück.','Dativ','Die Probe mit «ich» macht den Fall sichtbar. Ich lege mir den Schal um. «Den Schal» ist das Akkusativobjekt.')],
+ pair('Nora legt sich den Schal um.','sich','Reflexivpronomen','Das Pronomen verweist auf das Subjekt Nora zurück.','Dativ','Wechsle in die erste Person. In «Ich lege mir den Schal um» steht «mir» im Dativ. Die Wortgruppe «den Schal» ist das Akkusativobjekt.')],
  ['Bezug und Besitz',
- pair('Der Schüler, dessen Tasche fehlt, wartet.','dessen','Relativpronomen','Das Wort «dessen» verbindet den Relativsatz mit «der Schüler».','Genitiv','Wessen Tasche fehlt? Die Tasche des Schülers. Im Relativsatz steht «Tasche» im Nominativ, «dessen» im Genitiv.'),
- pair('Zwei Schirme stehen zur Wahl. Ich nehme diesen.','diesen','Demonstrativpronomen','Mit «diesen» zeigt die sprechende Person auf einen bestimmten Schirm.','Akkusativ','Wen oder was nehme ich? Diesen Schirm. Die Form «dieser» wäre Nominativ.'),
+ pair('Der Schüler, dessen Tasche fehlt, wartet.','dessen','Relativpronomen','Das Pronomen «dessen» leitet den Relativsatz ein und bezieht sich auf den Schüler.','Genitiv','Wessen Tasche fehlt? Die des Schülers. Das Pronomen «dessen» steht im Genitiv. Die ganze Wortgruppe «dessen Tasche» ist das Subjekt des Relativsatzes.'),
+ pair('Zwei Schirme stehen zur Wahl. Ich nehme diesen.','diesen','Demonstrativpronomen','Mit «diesen» zeigt die sprechende Person auf einen bestimmten Schirm.','Akkusativ','Wen oder was nehme ich? Diesen Schirm. Als Subjekt im Nominativ hiesse es «Dieser gefällt mir.»'),
  pair('Dein Rucksack ist rot. Meiner ist blau.','Meiner','Possessivpronomen','Das Wort «Meiner» steht für «mein Rucksack» und drückt Besitz aus.','Nominativ','Wer oder was ist blau? Mein Rucksack. Die Endung -er allein ist kein Beweis für den Genitiv.')],
  ['Fälle im Kontext',
- pair('Die Lehrerin hat niemanden übersehen.','niemanden','Indefinitpronomen','Das Wort «niemanden» verneint, dass es eine solche Person gibt. Es gehört zu den unbestimmten Pronomen.','Akkusativ','Wen hat die Lehrerin übersehen? Niemanden. Zum Vergleich passt auch «den Schüler».'),
+ pair('Die Lehrerin hat niemanden übersehen.','niemanden','Indefinitpronomen','Das Indefinitpronomen «niemand» bedeutet «keine einzige Person». Hier steht es in der Form «niemanden».','Akkusativ','Wen hat die Lehrerin übersehen? Niemanden. Das Verb «übersehen» verlangt hier ein Akkusativobjekt.'),
  {sentence:'Trotz des Regens folgt der Hund dem Kind.',fields:[
- caseField('Fall von «des Regens»','Genitiv','Die Form «des Regens» steht hier nach «trotz» im Genitiv. Artikel und Endung zeigen den Fall.'),
+ caseField('Fall von «des Regens»','Genitiv','Der Artikel «des» und die Endung «-s» in «Regens» zeigen hier den Genitiv an.'),
  caseField('Fall von «dem Kind»','Dativ','Wem folgt der Hund? Dem Kind. Das Verb «folgen» verlangt den Dativ.')]}],
- ['Verb im Text',verbProfile('Die Gäste kamen früh. Schon am Eingang wurden sie begrüsst. Bestimme «wurden begrüsst».','3. Person','Plural','Präteritum','Passiv',['Das Subjekt «sie» steht für die Gäste. Über sie wird in der dritten Person gesprochen.','Die Gäste sind mehrere Personen. Dazu passt die Pluralform «wurden».','Das Hilfsverb «wurden» steht im Präteritum.','Jemand begrüsste die Gäste. Im Vorgangspassiv werden die Gäste zum Subjekt.'])],
+ ['Verb im Text',verbProfile('Die Gäste kamen früh. Schon am Eingang wurden sie begrüsst.','3. Person','Plural','Präteritum','Passiv',['Das Subjekt «sie» steht für die Gäste. Über sie wird in der dritten Person gesprochen.','Die Gäste sind mehrere Personen. Dazu passt die Pluralform «wurden».','Das Hilfsverb «wurden» steht im Präteritum.','Im Aktiv könnte der Satz «Das Team begrüsste die Gäste» lauten. Im Passiv ist «sie» das Subjekt. Die Gäste werden begrüsst.'])],
  ['Zeitfolge und Verbformen',
- {sentence:'Nachdem wir den Weg gefunden haben, liefen wir weiter.',instruction:'Ersetze «gefunden haben» durch das Plusquamperfekt. Schreibe nur die beiden Wörter in der Reihenfolge des Nebensatzes.',fields:[t('Verbgruppe','gefunden hatten','Das Finden geschah vor dem Weiterlaufen. Im Nebensatz steht «hatten» hinter dem Partizip II.')]},
- {sentence:'Bilde die beiden Partizipien von «mitbringen» ohne Adjektivendung.',fields:[t('Partizip Präsens (I)','mitbringend','Hänge an den Infinitiv «mitbringen» ein «d» an.'),t('Partizip Perfekt (II)','mitgebracht','Das Partizip von «bringen» lautet «gebracht». Bei «mitbringen» steht «mit» davor.')]},
- {sentence:'Ergänze jeweils die fehlende Form von «geben».',fields:[t('Präsens · Du ___ mir das Heft.','gibst','Im Präsens wechselt bei «du» das «e» zu «i». Mit der Endung -st ergibt das «gibst».'),t('Imperativ Singular · ___ mir bitte das Heft!','Gib','Die Aufforderung an eine Person lautet «Gib». Am Satzanfang steht ein grosses G.')]}],
+ {sentence:'Nachdem wir den Weg gefunden haben, liefen wir weiter.',instruction:'Überarbeite die Zeitfolge für eine Erzählung im Präteritum. Ersetze «gefunden haben» durch das Plusquamperfekt und gib nur die beiden Ersatzwörter ein.',fields:[t('Verbgruppe','gefunden hatten','Zuerst fanden wir den Weg, dann liefen wir weiter. Das Plusquamperfekt zeigt die Vorzeitigkeit. Im Nebensatz steht «hatten» hinter «gefunden».')]},
+ {sentence:'Bilde die beiden Partizipien von «mitbringen» ohne Adjektivendung.',fields:[t('Partizip Präsens (I)','mitbringend','Hänge an den Infinitiv «mitbringen» ein «d» an.'),t('Partizip Perfekt (II)','mitgebracht','Das Partizip II von «bringen» lautet «gebracht». Beim trennbaren Verb «mitbringen» steht «ge-» zwischen «mit» und «bracht».')]},
+ {sentence:'Ergänze jeweils die fehlende Form von «geben».',fields:[t('Präsens · Du ___ mir das Heft.','gibst','Im Präsens wechselt bei «du» das «e» zu «i». Mit der Endung -st ergibt das «gibst».'),t('Imperativ Singular · ___ mir bitte das Heft!','Gib','Beim Imperativ Singular wechselt «e» zu «i». Der Satz beginnt mit «Gib», also mit einem grossen G.')]}],
  ['Aktiv und Passiv',
- {sentence:'Die Klasse hat den Saal geschmückt.',instruction:'Schreibe den ganzen Satz im Vorgangspassiv. Behalte die Zeit bei, beginne mit «Der Saal» und nenne die Klasse mit «von».',fields:[t('Passivsatz','Der Saal ist von der Klasse geschmückt worden.','Aus «hat geschmückt» wird im Perfekt des Vorgangspassivs «ist geschmückt worden». Der Saal wird zum Subjekt.')]},
+ {sentence:'Die Klasse hat den Saal geschmückt.',instruction:'Schreibe den ganzen Satz im Vorgangspassiv. Behalte die Zeit bei, beginne mit «Der Saal» und setze «von der Klasse» direkt hinter das Hilfsverb.',fields:[t('Passivsatz','Der Saal ist von der Klasse geschmückt worden.','Aus «hat geschmückt» wird im Perfekt des Vorgangspassivs «ist geschmückt worden». Der Saal wird zum Subjekt.')]},
  {sentence:'Die Tür wurde von Ben geöffnet.',instruction:'Schreibe den ganzen Satz im Aktiv. Behalte die Zeit bei und beginne mit «Ben».',fields:[t('Aktivsatz','Ben öffnete die Tür.','Ben ist der Handelnde. Das Präteritum von «öffnen» lautet in der dritten Person Singular «öffnete».')]}],
  ['Konjunktiv I und II',
  {sentence:'«Ich bin müde», sagt Amir.',instruction:'Gib die Aussage in indirekter Rede im Konjunktiv I wieder. Ergänze nur die Lücke.',fields:[t('Amir sagt, er ___ müde.','sei','In der indirekten Rede wird aus «ich bin» hier «er sei».')]},
- {sentence:'Du stellst dir etwas vor, das gerade unmöglich ist.',instruction:'Setze «können» im Konjunktiv II ein. Verwende die einfache Form.',fields:[t('Wenn ich doch fliegen ___!','könnte','Die Form «konnte» bezeichnet die Vergangenheit. Für den unerfüllten Wunsch brauchst du «könnte» mit Umlaut.')]}],
+ {sentence:'Du stellst dir etwas vor, das gerade unmöglich ist.',instruction:'Setze «können» im Konjunktiv II ein. Verwende die einfache Form.',fields:[t('Wenn ich doch fliegen ___!','könnte','Das Präteritum im Indikativ lautet «konnte». Für den unerfüllten Wunsch in der Gegenwart brauchst du den Konjunktiv II «könnte».')]}],
  ['Wortarten und Adjektive',
- {sentence:'Der Bach fliesst ruhig.',fields:[s('Wortart von «ruhig»','Adjektiv',['Adverb','Adjektiv','Verb'],'Die Probe «ein ruhiger Bach» zeigt die Wortart Adjektiv. Hier wird es adverbial verwendet.')]},
+ {sentence:'Der Bach fliesst ruhig.',fields:[s('Wortart von «ruhig»','Adjektiv',['Partikel','Adjektiv','Verb'],'In «ein ruhiger Bach» kann «ruhig» eine Endung tragen. Es ist ein Adjektiv. In «fliesst ruhig» wird es adverbial gebraucht.')]},
  {sentence:'Wir entdecken etwas ___.',fields:[s('Passende Schreibung','Spannendes',['spannendes','Spannendes'],'Nach «etwas» steht das Adjektiv hier für eine Sache. Als nominalisiertes Adjektiv wird «Spannendes» grossgeschrieben.')]},
  {sentence:'Ergänze die passende Form von «kalt».',fields:[t('Deklination · mit einem ___ Getränk','kalten','Nach «einem» im Dativ erhält das Adjektiv die Endung -en.'),t('Komparativ','kälter','Das «a» wird zum «ä». Für den Komparativ kommt -er hinzu.'),t('Superlativ mit «am»','am kältesten','Der Umlaut bleibt. Nach dem «t» steht ein «e» vor -sten.')]}]
  ];
  const advanced=[
- ['Gleiche Form, anderer Fall',
- pair('Mila betrachtet sich im Spiegel.','sich','Reflexivpronomen','Das Pronomen verweist auf das Subjekt Mila zurück.','Akkusativ','Wen betrachtet Mila? Die Probe mit «ich» ergibt «Ich betrachte mich».'),
- pair('Mila bindet sich die Schuhe.','sich','Reflexivpronomen','Mila bindet ihre eigenen Schuhe. Das Pronomen bezieht sich auf Mila zurück.','Dativ','Wem bindet Mila die Schuhe? Die Probe ergibt «Ich binde mir die Schuhe». Die Schuhe sind das Akkusativobjekt.'),
- pair('Die Skizze, die du ihr geschickt hast, gefällt Lea.','ihr','Personalpronomen','Das Wort «ihr» ersetzt die Empfängerin und begleitet hier kein Nomen.','Dativ','Wem hast du die Skizze geschickt? Die Empfängerin steht im Dativ. Die Skizze ist das, was du geschickt hast.')],
- ['Pronomen im Nebensatz',
+ ['Pronomen im Vergleich',
+ pair('Mila betrachtet sich im Spiegel.','sich','Reflexivpronomen','Das Pronomen verweist auf das Subjekt Mila zurück.','Akkusativ','Wen betrachtet Mila? In der ersten Person heisst es «Ich betrachte mich.» Die Form «mich» zeigt den Akkusativ.'),
+ pair('Mila bindet sich die Schuhe.','sich','Reflexivpronomen','Das Pronomen «sich» verweist auf das Subjekt Mila zurück. Sie bindet die Schuhe für sich selbst.','Dativ','Wem bindet Mila die Schuhe? In «Ich binde mir die Schuhe» erkennt man den Dativ an «mir». Die Wortgruppe «die Schuhe» ist das Akkusativobjekt.'),
+ pair('Lea bedankt sich für die Skizze, die du ihr geschickt hast.','ihr','Personalpronomen','Das Personalpronomen «ihr» steht für Lea. Vergleiche «ihr Bild». Dort begleitet «ihr» das Nomen und zeigt eine Zugehörigkeit an.','Dativ','Wem hast du die Skizze geschickt? Das Pronomen «ihr» bezeichnet die Empfängerin und steht im Dativ. Das Relativpronomen «die» ist das Akkusativobjekt.')],
+ ['Relativsatz, indirekte Frage und Hauptsatz',
  pair('Die Forscherinnen, deren Bericht wir lesen, sind heute zu Gast.','deren','Relativpronomen','Das Wort «deren» leitet den Relativsatz ein und verweist auf die Forscherinnen.','Genitiv','Wessen Bericht lesen wir? Den Bericht der Forscherinnen. Die ganze Gruppe «deren Bericht» steht im Akkusativ, das Pronomen selbst im Genitiv.'),
  pair('Niemand weiss, wen die Jury ausgewählt hat.','wen','Interrogativpronomen','Der Nebensatz enthält eine indirekte Frage. Als direkte Frage lautet sie «Wen hat die Jury ausgewählt?»','Akkusativ','Die Jury wählt jemanden aus. Der Ersatz durch «den Sieger» zeigt den Akkusativ.'),
- pair('Von den Gästen hat keiner den letzten Zug verpasst.','keiner','Indefinitpronomen','Das Pronomen «keiner» bedeutet hier «kein einziger Gast». Es verneint die Aussage für alle Gäste.','Nominativ','Wer hat den Zug verpasst? Keiner. Die Wortgruppe «von den Gästen» steht im Dativ, ist aber nicht das Subjekt.')],
+ pair('Von den Gästen hat keiner den letzten Zug verpasst.','keiner','Indefinitpronomen','Das Indefinitpronomen «keiner» steht hier für «kein einziger Gast». Es bezieht sich auf die ganze Gruppe, ohne einen bestimmten Gast zu nennen.','Nominativ','Wer hat den Zug verpasst? Keiner. Die Präposition «von» verlangt für «den Gästen» den Dativ. Das Subjekt des Satzes ist «keiner».')],
  ['Fälle und Bezugswörter',
- {sentence:'Auf dem Tisch liegt ein Plan. Daneben legt Luis den Schlüssel auf den Stuhl.',instruction:'Bestimme jeweils den Fall der Wortgruppe nach «auf».',fields:[
+ {sentence:'Auf dem Tisch liegt ein Plan. Luis legt den Schlüssel auf den Stuhl neben dem Tisch.',instruction:'Bestimme den Fall der beiden angegebenen Wortgruppen nach «auf».',fields:[
  caseField('dem Tisch','Dativ','Wo liegt der Plan? Die Ortsangabe mit «auf» steht hier im Dativ.'),
  caseField('den Stuhl','Akkusativ','Wohin legt Luis den Schlüssel? Hier bezeichnet «auf» das Ziel. Deshalb steht «den Stuhl» im Akkusativ.')]},
- {sentence:'Die Fotografin, ___ wir die Bilder verdanken, kennt die Kinder, ___ Porträts im Museum hängen.',instruction:'Setze pro Lücke ein passendes Relativpronomen ein. Verwende Formen von «der, die, das».',fields:[
+ {sentence:'Die Fotografin, ___ wir die Bilder verdanken, kennt die Kinder, ___ Porträts im Museum hängen.',instruction:'Setze pro Lücke ein passendes Relativpronomen ein. Verwende jeweils eine Form des Relativpronomens «der, die, das».',fields:[
  t('Erste Lücke','der','Wem verdanken wir die Bilder? Der Fotografin. Das Relativpronomen steht im Dativ Singular.'),
- t('Zweite Lücke','deren','Wessen Porträts hängen im Museum? Die der Kinder. Zum Bezugswort im Plural gehört die Genitivform «deren».')]}],
- ['Mehrteilige Verbform',verbProfile('Als der Vorhang aufging, waren die Plätze bereits vergeben worden. Bestimme «waren vergeben worden».','3. Person','Plural','Plusquamperfekt','Passiv',['Über die Plätze wird in der dritten Person gesprochen.','Das Subjekt «die Plätze» steht im Plural. Der Vorhang gehört zum Nebensatz.','Die Vergabe war vor dem Aufgehen des Vorhangs abgeschlossen. Die Form «waren … worden» zeigt das Plusquamperfekt im Passiv.','Jemand hatte die Plätze vergeben. Das Wort «worden» kennzeichnet hier das Vorgangspassiv.'])],
+ t('Zweite Lücke','deren','Wessen Porträts hängen im Museum? Die Porträts der Kinder. Das Bezugswort «Kinder» steht im Plural. Deshalb lautet das Relativpronomen im Genitiv «deren».')]}],
+ ['Mehrteilige Verbform',verbProfile('Als der Vorhang aufging, waren die Plätze bereits vergeben worden.','3. Person','Plural','Plusquamperfekt','Passiv',['Über die Plätze wird in der dritten Person gesprochen.','Das Subjekt «die Plätze» steht im Plural. Der Vorhang gehört zum Nebensatz.','Die Plätze waren schon vergeben, als der Vorhang aufging. Das Hilfsverb «waren» bildet mit «vergeben worden» das Plusquamperfekt im Passiv.','Jemand hatte die Plätze vergeben. Das Wort «worden» kennzeichnet hier das Vorgangspassiv.'])],
  ['Zeitfolge und unregelmässige Verben',
  {sentence:'Nachdem der Zug ___, bemerkte ich meinen Irrtum.',instruction:'Setze «abfahren» im Plusquamperfekt ein. Schreibe nur die Verbgruppe in der Reihenfolge des Nebensatzes.',fields:[t('Verbgruppe','abgefahren war','Der Zug fuhr zuerst ab. Das Verb «abfahren» bildet hier das Plusquamperfekt mit «sein». Im Nebensatz steht «war» am Ende.')]},
  {sentence:'Bilde die ungebeugten Partizipien von «versprechen».',fields:[t('Partizip Präsens (I)','versprechend','An den Infinitiv «versprechen» tritt ein «d».'),t('Partizip Perfekt (II)','versprochen','Die untrennbare Vorsilbe «ver-» schliesst ein zusätzliches «ge-» aus. Der Stammvokal wechselt zu «o».')]},
- {sentence:'Ergänze die fehlende Form von «sprechen».',fields:[t('Präteritum · Ihr ___ mit der Jury.','spracht','Der Präteritumstamm «sprach-» erhält bei «ihr» die Endung «-t». Im Präsens hiesse es «ihr sprecht».'),t('Imperativ Singular · ___ bitte leiser!','Sprich','Die Aufforderung an eine Person lautet «Sprich!». Das Wort steht hier am Satzanfang.')]}],
+ {sentence:'Ergänze die fehlende Form von «sprechen».',fields:[t('Präteritum · Ihr ___ mit der Jury.','spracht','Der Präteritumstamm «sprach-» erhält bei «ihr» die Endung «-t». Im Präsens hiesse es «ihr sprecht».'),t('Imperativ Singular · ___ bitte leiser!','Sprich','Beim Imperativ Singular wechselt der Stammvokal von «e» zu «i». Am Satzanfang schreibst du «Sprich» gross.')]}],
  ['Aktiv und Passiv in zwei Zeiten',
- {sentence:'Die Ärztin hatte den Patienten untersucht.',instruction:'Schreibe den ganzen Satz im Vorgangspassiv derselben Zeit. Beginne mit «Der Patient» und nenne die Ärztin mit «von».',fields:[t('Passivsatz','Der Patient war von der Ärztin untersucht worden.','Das Plusquamperfekt bleibt erhalten. Aus «hatte untersucht» wird «war untersucht worden». Der Nominativ Singular lautet «der Patient».')]},
- {sentence:'Die Entwürfe werden von der Jury geprüft werden.',instruction:'Schreibe den ganzen Satz im Aktiv derselben Zeit. Beginne mit «Die Jury».',fields:[t('Aktivsatz','Die Jury wird die Entwürfe prüfen.','Das erste «werden» bildet das Futur I, «geprüft werden» ist der Infinitiv Passiv. Im Aktiv folgt auf «wird» der Infinitiv «prüfen».')]}],
+ {sentence:'Die Ärztin hatte den Patienten untersucht.',instruction:'Schreibe den ganzen Satz im Vorgangspassiv und behalte die Zeitform bei. Beginne mit «Der Patient» und setze «von der Ärztin» direkt hinter das Hilfsverb.',fields:[t('Passivsatz','Der Patient war von der Ärztin untersucht worden.','Das Plusquamperfekt bleibt erhalten. Aus «hatte untersucht» wird «war untersucht worden». Der Nominativ Singular lautet «der Patient».')]},
+ {sentence:'Die Entwürfe werden von der Jury geprüft werden.',instruction:'Schreibe den ganzen Satz im Aktiv und behalte die Zeitform bei. Beginne mit «Die Jury».',fields:[t('Aktivsatz','Die Jury wird die Entwürfe prüfen.','Das erste «werden» zeigt das Futur I an. Aus dem passiven Infinitiv «geprüft werden» wird «prüfen». Zum neuen Subjekt «die Jury» im Singular passt «wird».')]}],
  ['Bericht und unerfüllter Wunsch',
  {sentence:'«Ich habe den Fehler bemerkt», erklärt Ada. → Ada erklärt, sie ___ den Fehler ___.',instruction:'Verwende den Konjunktiv I der Vergangenheit. Schreibe nur die beiden fehlenden Wörter mit einem Leerzeichen.',fields:[t('Indirekte Rede','habe bemerkt','Die dritte Person Singular von «haben» lautet im Konjunktiv I «habe». Das Partizip «bemerkt» bleibt erhalten.')]},
  {sentence:'Gestern verpasste ich den Zug. Wenn ich doch früher ___!',instruction:'Ergänze «aufstehen» im Konjunktiv II der Vergangenheit. Schreibe nur die Verbgruppe in Satzreihenfolge.',fields:[t('Unerfüllter Wunsch','aufgestanden wäre','Das Perfekt lautet «ich bin aufgestanden». Für den unerfüllten Wunsch brauchst du «wäre». Im Nebensatz steht es am Schluss.')]}],
  ['Wortarten und Adjektivformen',
- {sentence:'Das Licht flackerte plötzlich und erlosch dann.',fields:[s('Wortart von «plötzlich» im verwendeten Schulmodell','Adjektiv',['Verb','Adjektiv','Partikel'],'Die Probe «ein plötzliches Geräusch» zeigt, dass sich «plötzlich» beugen lässt. Hier wird das Adjektiv adverbial verwendet.')]},
- {sentence:'Beim ___ des Textes entdeckte sie einen Fehler.',fields:[s('Passende Schreibung','Lesen',['lesen','Lesen'],'Die Form «beim» enthält den Artikel «dem». Der Infinitiv wird hier als Nomen verwendet und grossgeschrieben.')]},
- {sentence:'Bilde die verlangten Formen von «gross».',fields:[t('Deklination · trotz eines ___ Hindernisses','grossen','Nach «eines» erhält das Adjektiv im Genitiv Singular die Endung «-en».'),t('Komparativ','grösser','Bei der Steigerung wird «o» zu «ö».'),t('Superlativ mit «am»','am grössten','Der Umlaut bleibt erhalten. An den Stamm «gröss-» tritt «-ten».')]}]
+ {sentence:'Der Motor lief erstaunlich leise.',fields:[s('Wortart von «leise»','Adjektiv',['Verb','Adjektiv','Partikel'],'Die Steigerung «leise – leiser – am leisesten» und die Probe «ein leiser Motor» zeigen die Wortart Adjektiv. Im Satz beschreibt «leise», wie der Motor lief.')]},
+ {sentence:'Beim ___ des Textes entdeckte sie einen Fehler.',fields:[s('Passende Schreibung','Lesen',['lesen','Lesen'],'In «beim» stecken «bei» und der Artikel «dem». Der Infinitiv «lesen» wird hier als Nomen gebraucht. Deshalb heisst es «beim Lesen».')]},
+ {sentence:'Bilde die verlangten Formen von «gross».',fields:[t('Deklination · trotz eines ___ Hindernisses','grossen','Nach «eines» erhält das Adjektiv im Genitiv Singular die Endung «-en».'),t('Komparativ','grösser','Bei der Steigerung wird «o» zu «ö».'),t('Superlativ mit «am»','am grössten','Der Umlaut bleibt erhalten. In «am grössten» folgt auf das doppelte «s» direkt das «t».')]}]
  ];
  mountExam(pages,'exam-start',1);
  mountExam(advanced,'exam-start-2',2);
  function mountExam(pages,id,number){
  const host=$('exam'), start=$(id);
+ const verb=pages[3][1];
+ verb.instruction='Bestimme alle fünf Merkmale der Verbgruppe «'+(number===1?'wurden begrüsst':'waren vergeben worden')+'».';
+ const mark=f=>{
+  const value=answers.get(f)||'';
+  const result=evaluateAnswer({...f,input:{value}});
+  if(!value.trim())return {ok:false,message:'Offen · Lösung «'+f.answer+'» — '+f.why};
+  return result;
+ };
 
  let answers=new Map(),current=0,finished=false;
  const groups=pages.map(([, ...items])=>items.flatMap(x=>x.fields));
@@ -380,15 +388,15 @@ renderLandscape();
   current=pages.length;
   head('Antworten überprüfen','Probeprüfung · Vor der Abgabe');
   const missing=count-filled(groups.flat());
-  host.append(el('p',missing?missing+' von '+count+' Feldern sind noch leer. Leere Felder ergeben null Punkte.':'Alle Felder sind ausgefüllt.'));
+  host.append(el('p',missing?(missing===1?'Ein Feld ist noch leer.':missing+' von '+count+' Feldern sind noch leer.')+' Leere Felder ergeben null Punkte.':'Alle Felder sind ausgefüllt.'));
   groups.forEach((g,i)=>host.append(btn((i+1)+'. '+pages[i][0]+' · '+filled(g)+'/'+g.length+' ausgefüllt',()=>show(i),'textbutton exam-row')));
   host.append(el('p','Du kannst jeden Teil noch ändern. Mit der Abgabe schliesst du diesen Versuch ab.'),
    btn('Jetzt abgeben und auswerten',()=>{finished=true;results()},'primary'),btn('Pausieren',home));
  }
  function results(){
   head('Deine Auswertung','Probeprüfung · Abgegeben');
-  const scores=groups.map((g,i)=>g.filter(f=>evaluateAnswer({...f,input:{value:answers.get(f)||''}}).ok).length*weight(i));
-  host.append(el('p',sum(scores)+' / '+max+' Punkte','result'),el('p','Pronomen und Fälle · '+sum(scores.slice(0,3))+'/32 Punkte'),el('p','Weitere Themen · '+sum(scores.slice(3))+'/19 Punkte'),btn('Zur Lernlandschaft',home));
+  const scores=groups.map((g,i)=>g.filter(f=>mark(f).ok).length*weight(i));
+  host.append(el('p',sum(scores)+' / '+max+' Punkte','result'),el('p','Pronomen und Fälle · '+sum(scores.slice(0,3))+'/'+sum(possible.slice(0,3))+' Punkte'),el('p','Weitere Themen · '+sum(scores.slice(3))+'/'+sum(possible.slice(3))+' Punkte'),btn('Zur Lernlandschaft',home));
   pages.forEach(([title,...items],i)=>{
    const section=el('details',undefined,'card');
    section.open=scores[i]<possible[i];
@@ -398,9 +406,9 @@ renderLandscape();
     if(item.instruction)section.append(el('p',item.instruction));
     for(const f of item.fields){
      const value=answers.get(f)||'';
-     const {ok,message}=evaluateAnswer({...f,input:{value}});
+     const {ok,message}=mark(f);
      const feedback=el('div',undefined,ok?'feedback':'feedback error');
-     feedback.append(el('strong',f.label),el('p','Deine Antwort · '+(value.trim()||'Keine Angabe')),el('p',message));
+     feedback.append(el('strong',f.label),el('p','Deine Antwort · '+(value.trim()||'Keine Angabe')),el('p',message),el('small',(ok?weight(i):0)+' / '+weight(i)+(weight(i)===1?' Punkt':' Punkte')));
      section.append(feedback);
     }
    }
