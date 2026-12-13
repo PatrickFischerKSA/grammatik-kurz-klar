@@ -8,12 +8,12 @@ const moodChoices=['Indikativ','Konjunktiv I','Konjunktiv II','Imperativ'];
 const textField=(label,answer,why,alternatives=[])=>({label,answer,why,alternatives});
 const selectField=(label,answer,choices,why)=>({label,answer,choices,why,alternatives:[]});
 const verbProfile=(context,person,number,tense,voice,why)=>({context,instruction:'Bestimme die Merkmale der genannten Verbgruppe.',fields:[
- selectField('Person',person,personChoices,why[0]),selectField('Numerus',number,numberChoices,why[1]),selectField('Tempus',tense,tenseChoices,why[2]),selectField('Handlungsart',voice,voiceChoices,why[3]),selectField('Modus','Indikativ',moodChoices,'Die Aussage steht als Feststellung im Indikativ; sie ist weder Aufforderung noch Konjunktiv.')]});
+ selectField('Person',person,personChoices,why[0]),selectField('Numerus',number,numberChoices,why[1]),selectField('Tempus',tense,tenseChoices,why[2]),selectField('Handlungsart',voice,voiceChoices,why[3]),selectField('Modus','Indikativ',moodChoices,'Der Satz stellt den Vorgang als Tatsache dar. Die Verbform steht im Indikativ.')]});
 const verbSeries=[
  {id:'verbprofil',title:'Verben im Text bestimmen',goal:'Person · Numerus · Tempus · Aktiv/Passiv · Modus',minutes:'3–4',rule:'Bestimme zuerst Subjekt und konjugierte Form. Für Tempus und Passiv brauchst du die ganze Verbgruppe.',steps:[
- verbProfile('Wir haben die Kisten getragen. Danach machten wir Pause. Bestimme: «haben getragen».','1. Person','Plural','Perfekt','Aktiv',['Das Subjekt «wir» steht in der 1. Person.','«Wir» bezeichnet mehrere Personen: Plural.','«Haben» im Präsens + Partizip II «getragen» bildet das Perfekt.','«Wir» führen das Tragen aus. Es gibt kein Passivhilfsverb «werden».']),
- verbProfile('Die Brücke war repariert worden. Jetzt wurde sie wieder geöffnet. Bestimme: «war repariert worden».','3. Person','Singular','Plusquamperfekt','Passiv',['Das Subjekt «die Brücke» lässt sich durch «sie» ersetzen: 3. Person.','«Die Brücke» ist ein einzelnes Bauwerk: Singular.','«War» + Partizip II + «worden» bildet das Plusquamperfekt im Vorgangspassiv.','Die Brücke führt die Reparatur nicht aus. «Repariert worden» zeigt das Vorgangspassiv.']),
- verbProfile('Du reparierst das Fahrrad. Ich halte die Lampe. Bestimme: «reparierst».','2. Person','Singular','Präsens','Aktiv',['«Du» ist 2. Person. Die Endung -st passt dazu.','«Du» spricht eine einzelne Person an: Singular.','Die einfache Form «reparierst» steht im Präsens.','Das Subjekt «du» führt die Reparatur aus: Aktiv.'])]},
+ verbProfile('Wir haben die Kisten getragen. Danach haben wir Pause gemacht. Bestimme: «haben getragen».','1. Person','Plural','Perfekt','Aktiv',['Das Subjekt «wir» steht in der 1. Person.','«Wir» bezeichnet mehrere Personen: Plural.','«Haben» im Präsens + Partizip II «getragen» bildet das Perfekt.','Das Subjekt «wir» bezeichnet die Personen, die die Kisten tragen.']),
+ verbProfile('Die Brücke war repariert worden. Jetzt wurde sie wieder geöffnet. Bestimme: «war repariert worden».','3. Person','Singular','Plusquamperfekt','Passiv',['Das Subjekt «die Brücke» lässt sich durch «sie» ersetzen: 3. Person.','«Die Brücke» ist ein einzelnes Bauwerk: Singular.','An «war … worden» erkennst du das Plusquamperfekt im Vorgangspassiv.','An der Brücke wurde etwas gemacht. Die Form «repariert worden» zeigt das Vorgangspassiv.']),
+ verbProfile('Du reparierst das Fahrrad. Ich halte die Lampe. Bestimme: «reparierst».','2. Person','Singular','Präsens','Aktiv',['Das Pronomen «du» steht in der zweiten Person. Die Endung -st passt dazu.','«Du» spricht eine einzelne Person an: Singular.','Die einfache Form «reparierst» steht im Präsens.','Das Subjekt «du» führt die Reparatur aus: Aktiv.'])]},
  {id:'zeitformen',title:'Alle sechs Zeitformen erkennen',goal:'Tempus aus der ganzen Verbgruppe bestimmen',minutes:'2–3',rule:'Die Hilfsverben gehören dazu: wird gelesen haben = Futur II; hatte gelesen = Plusquamperfekt.',steps:[
  {context:'Drei Formen, derselbe Vorgang.',instruction:'Bestimme jeweils das Tempus.',fields:[
  selectField('Ich lese den Brief.','Präsens',tenseChoices,'Die Form «lese» ist die einfache Präsensform von «lesen».'),
@@ -23,38 +23,38 @@ const verbSeries=[
  selectField('Ich hatte den Brief gelesen.','Plusquamperfekt',tenseChoices,'Die Form «hatte» steht im Präteritum. Zusammen mit «gelesen» bildet es das Plusquamperfekt.'),
  selectField('Ich werde den Brief lesen.','Futur I',tenseChoices,'Die Form «werde» + Infinitiv «lesen» bildet Futur I.'),
  selectField('Ich werde den Brief gelesen haben.','Futur II',tenseChoices,'Die Form «werde» + Partizip II + «haben» bildet Futur II. Es bezeichnet hier einen zukünftig abgeschlossenen Vorgang.')]}]},
- {id:'modi',title:'Die vier Modi unterscheiden',goal:'Indikativ · Konjunktiv I · Konjunktiv II · Imperativ',minutes:'2',rule:'Aussage: Indikativ. Berichtete Rede: häufig Konjunktiv I. Gedachtes oder Irreales: Konjunktiv II. Aufforderung: Imperativ.',steps:[
+ {id:'modi',title:'Indikativ, Konjunktiv und Imperativ',goal:'Indikativ · Konjunktiv I · Konjunktiv II · Imperativ',minutes:'2',rule:'Aussage: Indikativ. Berichtete Rede: häufig Konjunktiv I. Gedachtes oder Irreales: Konjunktiv II. Aufforderung: Imperativ.',steps:[
  {context:'Erkenne die Aussageabsicht und die Verbform.',instruction:'Bestimme den Modus der genannten Form.',fields:[
  selectField('Mia kommt heute. → «kommt»','Indikativ',moodChoices,'Die Form «kommt» ist hier eine Feststellung im Indikativ.'),
- selectField('Tom berichtet, Mia komme heute. → «komme»','Konjunktiv I',moodChoices,'Die Form «komme» ist hier 3. Person Singular Konjunktiv I. Die Form kennzeichnet indirekte Rede.')]},
+ selectField('Tom berichtet, Mia komme heute. → «komme»','Konjunktiv I',moodChoices,'Die Form «komme» steht hier in der dritten Person Singular des Konjunktivs I. Die Form kennzeichnet indirekte Rede.')]},
  {context:'Wunsch oder Aufforderung?',instruction:'Bestimme den Modus.',fields:[
- selectField('Wenn Mia doch heute käme! → «käme»','Konjunktiv II',moodChoices,'Die Form «käme» ist Konjunktiv II von «kommen». Hier drückt sie einen Wunsch aus.'),
+ selectField('Wenn Mia doch heute käme! → «käme»','Konjunktiv II',moodChoices,'Mit «käme», dem Konjunktiv II von «kommen», drückst du hier einen Wunsch aus.'),
  selectField('Komm bitte heute, Mia! → «Komm»','Imperativ',moodChoices,'«Komm» fordert die angesprochene Person zu etwas auf: Imperativ Singular.')]}]},
  {id:'zeitfolge',title:'Zeitfolge anwenden & verbessern',goal:'Vorzeitigkeit und Gleichzeitigkeit unterscheiden',minutes:'2–3',rule:'Bei einer Erzählung im Präteritum steht ein ausdrücklich früherer Vorgang häufig im Plusquamperfekt. Gleichzeitigkeit braucht keinen Zeitsprung.',steps:[
- {context:'Nachdem Nora den Brief ___, ging sie zur Post.',instruction:'Setze «schreiben» so ein, dass das Schreiben vor dem Gang zur Post liegt. Nur die fehlende Verbgruppe eingeben.',fields:[textField('Früherer Vorgang','geschrieben hatte','Der Gang steht im Präteritum («ging»). Das vorher abgeschlossene Schreiben steht im Plusquamperfekt. Im Nebensatz steht «hatte» am Ende.')]},
- {context:'Fehler: Nachdem Leo gegessen hat, ging er spazieren.',instruction:'Die Haupthandlung bleibt im Präteritum. Korrigiere nur die frühere Verbgruppe «gegessen hat».',fields:[textField('Korrigierte Verbgruppe','gegessen hatte','Das Essen war vor dem Spaziergang abgeschlossen. In dieser Vergangenheitserzählung passt «gegessen hatte» (Plusquamperfekt).')]},
- {context:'Während ich las, ___ meine Schwester Musik. Beides geschah gleichzeitig gestern.',instruction:'Wähle die Form, die beide Vorgänge gleichzeitig in derselben Erzählebene ausdrückt.',fields:[selectField('Gleichzeitiger Vorgang','hörte',['hatte gehört','hörte','wird hören'],'Die Form «las» und «hörte» stehen beide im Präteritum. «Hatte gehört» würde einen früheren Vorgang hervorheben.')]}]},
+ {context:'Nachdem Nora den Brief ___, ging sie zur Post.',instruction:'Das Schreiben war vor dem Gang zur Post abgeschlossen. Ergänze «schreiben» im Plusquamperfekt.',fields:[textField('Früherer Vorgang','geschrieben hatte','Der Gang steht im Präteritum («ging»). Das vorher abgeschlossene Schreiben steht im Plusquamperfekt. Im Nebensatz steht «hatte» am Ende.')]},
+ {context:'Nachdem Leo gegessen hat, ging er spazieren.',instruction:'Erzähle durchgehend in der Vergangenheit. Ersetze «gegessen hat» durch das Plusquamperfekt.',fields:[textField('Korrigierte Verbgruppe','gegessen hatte','Das Essen war vor dem Spaziergang abgeschlossen. In dieser Vergangenheitserzählung passt «gegessen hatte» (Plusquamperfekt).')]},
+ {context:'Während ich las, ___ meine Schwester Musik. Beides geschah gestern zur selben Zeit.',instruction:'Wähle die Form, die beide Vorgänge gleichzeitig auf derselben Zeitebene ausdrückt.',fields:[selectField('Gleichzeitiger Vorgang','hörte',['hatte gehört','hörte','wird hören'],'Die Formen «las» und «hörte» stehen beide im Präteritum. Mit «hatte gehört» läge das Musikhören zeitlich davor.')]}]},
  {id:'partizipien',title:'Beide Partizipien bilden',goal:'Partizip Präsens (I) und Partizip Perfekt (II)',minutes:'2–3',rule:'Partizip I meist: Infinitiv + d. Partizip II: schwach oft ge-…-t, stark oft ge-…-en; bei be-, ver- und -ieren ohne ge-.',steps:[
- {context:'Verb: lachen',instruction:'Bilde beide Partizipien ohne Endung für ein folgendes Nomen.',fields:[textField('Partizip Präsens / Partizip I','lachend','Infinitiv «lachen» + d = lachend.'),textField('Partizip Perfekt / Partizip II','gelacht','«Lachen» ist schwach: ge- + lach + -t.')]},
- {context:'Verb: schreiben',instruction:'Bilde beide Partizipien.',fields:[textField('Partizip Präsens / Partizip I','schreibend','«Schreiben» + d = schreibend.'),textField('Partizip Perfekt / Partizip II','geschrieben','«Schreiben» ist stark: Das Partizip II lautet «geschrieben», nicht «geschreibt».')]},
+ {context:'Verb: lachen',instruction:'Schreibe beide Partizipien in der ungebeugten Form.',fields:[textField('Partizip Präsens / Partizip I','lachend','Infinitiv «lachen» + d = lachend.'),textField('Partizip Perfekt / Partizip II','gelacht','Das schwache Verb «lachen» bildet das Partizip II mit «ge-» und «-t».')]},
+ {context:'Verb: schreiben',instruction:'Bilde beide Partizipien.',fields:[textField('Partizip Präsens / Partizip I','schreibend','Hänge an «schreiben» ein «d» an. So entsteht «schreibend».'),textField('Partizip Perfekt / Partizip II','geschrieben','Beim starken Verb «schreiben» wechselt «ei» zu «ie». Das Partizip II endet auf «-en».')]},
  {context:'Zwei typische Ausnahmen beim Partizip II.',instruction:'Trage jeweils das Partizip Perfekt ein.',fields:[textField('besuchen → Partizip II','besucht','Die untrennbare Vorsilbe be- verhindert ge-: besucht.'),textField('reparieren → Partizip II','repariert','Verben auf -ieren bilden das Partizip II ohne ge-: repariert.')]}]},
  {id:'konjugation',title:'Verben passend konjugieren',goal:'Person und Numerus mit Zeit und Modus verbinden',minutes:'2–3',rule:'Prüfe Person, Zahl und Zeit einzeln. Starke Verben können den Stamm wechseln: lesen → du liest; gehen → wir gingen.',steps:[
- {context:'Zwei Präsensformen.',instruction:'Ergänze nur die fehlende Verbform.',fields:[textField('lesen · du ___ · Präsens','liest','Bei «du» wechselt lesen von e zu ie: du liest.'),textField('sein · ihr ___ · Präsens','seid','Die 2. Person Plural von «sein» lautet «ihr seid». «Seit» ist keine Verbform.')]},
- {context:'Vergangenheit mit und ohne Hilfsverb.',instruction:'Halte Person und Numerus ein.',fields:[textField('gehen · wir ___ · Präteritum','gingen','«Gehen» ist stark: ich ging, wir gingen.'),textField('fahren · du ___ nach Bern · Perfekt','bist gefahren','Bei dieser Ortsveränderung bildet «fahren» das Perfekt mit «sein»: du bist gefahren.')]},
+ {context:'Zwei Präsensformen.',instruction:'Ergänze nur die fehlende Verbform.',fields:[textField('lesen · du ___ · Präsens','liest','Bei «du» wechselt lesen von e zu ie: du liest.'),textField('sein · ihr ___ · Präsens','seid','Die 2. Person Plural von «sein» lautet «ihr seid». Die Präposition «seit» bezeichnet dagegen einen zeitlichen Ausgangspunkt.')]},
+ {context:'Vergangenheit mit und ohne Hilfsverb.',instruction:'Gib nur die fehlenden Verbformen ein. Trenne die beiden Teile des Perfekts durch ein Leerzeichen.',fields:[textField('gehen · wir ___ · Präteritum','gingen','Das starke Verb «gehen» hat im Präteritum den Stamm «ging-». Bei «wir» kommt «-en» hinzu.'),textField('fahren · Du ___ nach Bern ___. (Perfekt)','bist gefahren','Bei dieser Fahrt zu einem Ziel bildet «fahren» das Perfekt mit «sein». Der Satz lautet «Du bist nach Bern gefahren.»')]},
  {context:'Eine Aufforderung an mehrere Personen.',instruction:'Bilde den Imperativ im Plural.',fields:[textField('nehmen · ___ bitte Platz! · ihr-Form','Nehmt','Am Satzanfang schreibst du die Aufforderung gross. Aus «ihr nehmt» wird «Nehmt bitte Platz!»')]}]},
- {id:'aktiv-passiv',title:'Aktiv ↔ Passiv umformen',goal:'Beide Richtungen bei gleicher Zeit',minutes:'3–4',rule:'Im Vorgangspassiv wird das Akkusativobjekt zum Subjekt. Zeit beibehalten: repariert → wird repariert; hat repariert → ist repariert worden.',steps:[
- {context:'Der Gärtner pflanzt den Baum.',instruction:'Schreibe im Vorgangspassiv (Präsens). Beginne mit «Der Baum» und nenne den Gärtner mit «von».',fields:[textField('Passivsatz','Der Baum wird vom Gärtner gepflanzt.','Aus «den Baum» wird das Subjekt «der Baum». Präsens Passiv: wird + gepflanzt. «Vom» = von dem.',['Der Baum wird von dem Gärtner gepflanzt.'])]},
- {context:'Die Mechanikerin hat den Motor repariert.',instruction:'Schreibe im Vorgangspassiv (Perfekt). Beginne mit «Der Motor» und nenne die Mechanikerin mit «von».',fields:[textField('Passivsatz','Der Motor ist von der Mechanikerin repariert worden.','Perfekt Passiv: ist + repariert + worden. «Wurde repariert» wäre Präteritum.') ]},
- {context:'Der Brief wurde von der Sekretärin geschrieben.',instruction:'Schreibe im Aktiv (Präteritum). Beginne mit «Die Sekretärin».',fields:[textField('Aktivsatz','Die Sekretärin schrieb den Brief.','Die Handelnde wird Subjekt. Aus Präteritum Passiv «wurde geschrieben» wird Präteritum Aktiv «schrieb».')]},
+ {id:'aktiv-passiv',title:'Aktiv ↔ Passiv umformen',goal:'Beide Richtungen bei gleicher Zeit',minutes:'3–4',rule:'In diesen Sätzen wird das Akkusativobjekt des Aktivsatzes zum Subjekt des Passivsatzes. Zeit beibehalten: repariert → wird repariert; hat repariert → ist repariert worden.',steps:[
+ {context:'Der Gärtner pflanzt den Baum.',instruction:'Schreibe im Vorgangspassiv (Präsens). Beginne mit «Der Baum» und nenne den Gärtner mit «von».',fields:[textField('Passivsatz','Der Baum wird vom Gärtner gepflanzt.','Aus «den Baum» wird das Subjekt «der Baum». Präsens Passiv: wird + gepflanzt. Die Kurzform «vom» steht für «von dem».',['Der Baum wird von dem Gärtner gepflanzt.'])]},
+ {context:'Die Mechanikerin hat den Motor repariert.',instruction:'Schreibe im Vorgangspassiv (Perfekt). Beginne mit «Der Motor» und nenne die Mechanikerin mit «von».',fields:[textField('Passivsatz','Der Motor ist von der Mechanikerin repariert worden.','Perfekt Passiv: ist + repariert + worden. Mit «wurde repariert» stünde der Satz im Präteritum.') ]},
+ {context:'Der Brief wurde von der Sekretärin geschrieben.',instruction:'Schreibe im Aktiv (Präteritum). Beginne mit «Die Sekretärin».',fields:[textField('Aktivsatz','Die Sekretärin schrieb den Brief.','Die Sekretärin wird zum Subjekt. Die Form «schrieb» behält das Präteritum von «wurde geschrieben» bei.')]},
  {context:'Der Kuchen ist von Paul gebacken worden.',instruction:'Schreibe im Aktiv (Perfekt). Beginne mit «Paul».',fields:[textField('Aktivsatz','Paul hat den Kuchen gebacken.','Das Passivperfekt «ist gebacken worden» wird zum Aktivperfekt «hat gebacken».')]}]},
  {id:'konjunktiv-eins',title:'Konjunktiv I: berichten',goal:'Formen bilden und indirekte Rede verwenden',minutes:'2–3',rule:'Konjunktiv I kennzeichnet häufig indirekte Rede: er habe, sie sei, er komme. Die Form allein behauptet nicht, dass eine Aussage falsch ist.',steps:[
  {context:'Ein Bericht übernimmt Aussagen einer anderen Person.',instruction:'Bilde jeweils die 3. Person Singular Konjunktiv I.',fields:[textField('haben → er ___','habe','Vom Präsensstamm hab-: er habe. «Hat» wäre Indikativ, «hätte» Konjunktiv II.'),textField('sein → sie ___','sei','«Sei» ist die besondere Konjunktiv-I-Form von «sein». «Wäre» ist Konjunktiv II.')]},
  {context:'Lena sagt: «Ich komme morgen.» → Lena sagt, sie ___ morgen.',instruction:'Ergänze die Verbform im Konjunktiv I. Die Perspektive wechselt von «ich» zu «sie».',fields:[textField('Indirekte Rede','komme','3. Person Singular Konjunktiv I: sie komme. So wird Lenas Aussage als berichtete Rede markiert.')]},
  {context:'Tom sagt: «Ich habe den Brief gelesen.» → Tom sagt, er ___ den Brief ___.',instruction:'Bilde die Vergangenheit im Konjunktiv I. Schreibe nur die Verbgruppe.',fields:[textField('Verbgruppe der indirekten Rede','habe gelesen','Die Vergangenheit im Konjunktiv I wird hier mit «habe» + Partizip II gebildet. Das Lesen liegt vor Toms Aussage.')]}]},
  {id:'konjunktiv-zwei',title:'Konjunktiv II: Möglichkeiten',goal:'Irreales, Vergangenheit und Ersatzform',minutes:'2–3',rule:'Konjunktiv II: hätte, wäre, käme. Irreale Vergangenheit: hätte/wäre + Partizip II. Bei nicht unterscheidbarem Konjunktiv I kann Konjunktiv II als Ersatz dienen.',steps:[
- {context:'Wenn ich mehr Zeit ___, ___ ich bei dir.',instruction:'Bilde Konjunktiv II der Gegenwart, ohne «würde».',fields:[textField('haben → ich ___','hätte','Konjunktiv II von «haben»: hätte. In diesem Wunsch brauchst du den Konjunktiv II.'),textField('sein → ich ___','wäre','Konjunktiv II von «sein»: wäre. Die Form bezeichnet hier etwas nur Gedachtes.')]},
+ {context:'Wenn ich mehr Zeit ___, ___ ich bei dir.',instruction:'Bilde Konjunktiv II der Gegenwart, ohne «würde».',fields:[textField('haben → ich ___','hätte','Die Bedingung ist nur vorgestellt. Aus dem Präteritum «hatte» wird im Konjunktiv II «hätte».'),textField('sein → ich ___','wäre','Konjunktiv II von «sein»: wäre. Die Form bezeichnet hier etwas nur Gedachtes.')]},
  {context:'Gestern habe ich nicht gelernt. Wenn ich doch mehr ___!',instruction:'Bilde zu «lernen» die irreale Vergangenheit im Konjunktiv II. Nur die Verbgruppe eingeben.',fields:[textField('Irrealer Wunsch zur Vergangenheit','gelernt hätte','Vergangener, nicht erfüllter Wunsch: hätte + gelernt. Im Nebensatz steht «hätte» am Ende.')]},
- {context:'Die Gäste sagen: «Wir kommen später.» → Die Gäste sagen, sie ___ später.',instruction:'Die Form «sie kommen» wäre im Konjunktiv I gleich wie im Indikativ. Wähle die eindeutige Ersatzform in der indirekten Rede.',fields:[selectField('Ersatz für den nicht unterscheidbaren Konjunktiv I','kämen',['kamen','kämen','kommen'],'«Kämen» ist Konjunktiv II. Hier dient es als eindeutige Ersatzform in der indirekten Rede und bedeutet nicht automatisch Unwirklichkeit.')]}]}
+ {context:'Die Gäste sagen: «Wir kommen später.» → Die Gäste sagen, sie ___ später.',instruction:'Bei «sie kommen» stimmen Konjunktiv I und Indikativ überein. Wähle die eindeutige Ersatzform in der indirekten Rede.',fields:[selectField('Ersatz für den nicht unterscheidbaren Konjunktiv I','kämen',['kamen','kämen','kommen'],'Die Form «kämen» steht im Konjunktiv II. Sie kennzeichnet hier die indirekte Rede und lässt offen, ob die Gäste tatsächlich später kommen.')]}]}
 ];
 
 
@@ -64,20 +64,20 @@ const pronounField=(label,answer,why)=>selectField(label,answer,pronounChoices,w
 const caseField=(label,answer,why)=>selectField(label,answer,caseChoices,why);
 const pronounSeries=[
  {id:'pronomenarten',group:'pronouns',label:'P1 · Pronomenarten',title:'Sieben Pronomenarten erkennen',goal:'Personal · Possessiv · Reflexiv · Demonstrativ · Relativ · Interrogativ · Indefinit',minutes:'2–3',rule:'Frage nach der Aufgabe des Wortes: Person, Zugehörigkeit, Rückbezug, Hinweis, Relativsatz, Frage oder unbestimmte Angabe. Auch Begleiter wie «mein» werden hier als Possessivpronomen bezeichnet.',steps:[
- {context:'Sie liest mein Buch.',instruction:'Bestimme die Pronomenart der beiden genannten Wörter. ',fields:[
+ {context:'Sie liest mein Buch.',instruction:'Bestimme die Pronomenart der beiden genannten Wörter.',fields:[
  pronounField('«Sie»','Personalpronomen','Am Satzanfang steht «Sie» gross. Gemeint ist hier eine einzelne Person, wie die Verbform «liest» zeigt.'),
- pronounField('«mein»','Possessivpronomen','Die Form «mein» drückt eine Zugehörigkeit aus: Das Buch gehört zu mir. Sie begleitet hier das Nomen «Buch».')]},
- {context:'Mara freut sich. Dieses nehme ich.',instruction:'Bestimme die genannten Pronomen. Der zweite Satz weist auf einen zuvor genannten Gegenstand hin.',fields:[
+ pronounField('«mein»','Possessivpronomen','Das Buch gehört mir. In «mein Buch» zeigt der Begleiter «mein» den Besitz an. Wir zählen solche Begleiter zu den Possessivpronomen.')]},
+ {context:'Mara freut sich über die beiden Bücher. «Dieses nehme ich!», sagt sie und zeigt auf eines davon.',instruction:'Bestimme die genannten Pronomen. Achte darauf, auf wen oder was sich das jeweilige Wort bezieht.',fields:[
  pronounField('«sich»','Reflexivpronomen','Die Form «sich» bezieht sich auf das Subjekt Mara zurück: Mara freut sich.'),
- pronounField('«Dieses»','Demonstrativpronomen','«Dieses» weist gezielt auf einen Gegenstand hin. Es ist hier ein hinweisendes Pronomen.')]},
+ pronounField('«Dieses»','Demonstrativpronomen','Mit «Dieses» zeigt Mara auf ein bestimmtes Buch. Das Pronomen steht anstelle von «dieses Buch».')]},
  {context:'Der Mann, der winkt, ist mein Onkel. Wer kennt ihn?',instruction:'Bestimme «der» direkt vor «winkt» und das Fragewort «Wer».',fields:[
  pronounField('«der» vor «winkt»','Relativpronomen','Dieses «der» leitet den Relativsatz «der winkt» ein und bezieht sich auf «der Mann». Es ist kein Artikel vor einem Nomen.'),
  pronounField('«Wer»','Interrogativpronomen','«Wer» fragt nach einer Person. Es ist ein Fragepronomen.')]},
  {context:'Jemand hat angerufen.',instruction:'Bestimme die Pronomenart von «Jemand».',fields:[
  pronounField('«Jemand»','Indefinitpronomen','«Jemand» bezeichnet eine nicht näher bestimmte Person: unbestimmtes oder Indefinitpronomen.')]}]},
  {id:'vier-faelle',group:'pronouns',label:'P2 · Kasus',title:'Die vier Fälle bestimmen',goal:'Nominativ · Genitiv · Dativ · Akkusativ im Satz',minutes:'2',rule:'Frage mit dem Satz: Wer oder was? Nominativ. Wessen? Genitiv. Wem? Dativ. Wen oder was? Akkusativ. Präpositionen wie «mit» verlangen einen bestimmten Fall.',steps:[
- {context:'Der Hund schläft neben dem Sofa.',instruction:'Bestimme nur den Fall der Wortgruppe «der Hund».',fields:[
- caseField('«der Hund»','Nominativ','Wer oder was schläft? Der Hund. Er ist hier das Subjekt und steht im Nominativ.')]},
+ {context:'Der Hund schläft neben dem Sofa.',instruction:'Bestimme nur den Fall der Wortgruppe «Der Hund».',fields:[
+ caseField('«Der Hund»','Nominativ','Wer oder was schläft? Der Hund. Er ist hier das Subjekt und steht im Nominativ.')]},
  {context:'Das Halsband des Hundes ist rot.',instruction:'Bestimme den Fall der Wortgruppe «des Hundes».',fields:[
  caseField('«des Hundes»','Genitiv','Wessen Halsband ist rot? Das Halsband des Hundes. Die Zugehörigkeit steht hier im Genitiv.')]},
  {context:'Ich gehe mit dem Hund spazieren.',instruction:'Bestimme den Fall der Wortgruppe «dem Hund».',fields:[
@@ -96,17 +96,17 @@ const pronounSeries=[
  caseField('Fall von «mir»','Dativ','Wem hilfst du? Mir. Das Verb «helfen» verlangt den Dativ.')]},
  {context:'Wessen Tasche ist das?',instruction:'Bestimme Art und Fall von «Wessen».',fields:[
  pronounField('Pronomenart von «Wessen»','Interrogativpronomen','«Wessen» fragt nach einer Zugehörigkeit und ist ein Interrogativpronomen.'),
- caseField('Fall von «Wessen»','Genitiv','«Wessen?» ist die Genitivfrage. «Wessen» steht daher im Genitiv, unabhängig vom Fall des Nomens «Tasche».')]}]},
+ caseField('Fall von «Wessen»','Genitiv','«Wessen?» ist die Genitivfrage. Mit «Wessen» fragst du hier nach dem Besitzer oder der Besitzerin der Tasche.')]}]},
  {id:'pronomen-fallen',group:'pronouns',label:'P4 · Genau hinschauen',title:'Ähnliche Formen unterscheiden',goal:'Artikel oder Pronomen? Bezug und Fall im Kontext',minutes:'3',rule:'Die Form allein reicht oft nicht: «ihr» kann Personal- oder Possessivpronomen sein. Beim Relativpronomen bestimmt der Relativsatz den Fall, nicht der Fall des Bezugswortes.',steps:[
  {context:'Die Frau, der ich danke, lächelt.',instruction:'Bestimme Art und Fall von «der» im Relativsatz. Das Bezugswort ist «die Frau».',fields:[
- pronounField('Pronomenart von «der»','Relativpronomen','«Der» leitet den Relativsatz ein und bezieht sich auf «die Frau».'),
- caseField('Fall von «der»','Dativ','Wem danke ich? Der Frau. «Danken» verlangt Dativ. Das Bezugswort «die Frau» steht im Hauptsatz zwar im Nominativ, doch das legt den Fall im Relativsatz nicht fest.')]},
+ pronounField('Pronomenart von «der»','Relativpronomen','Das Pronomen «der» leitet den Relativsatz ein und bezieht sich auf «die Frau».'),
+ caseField('Fall von «der»','Dativ','Wem danke ich? Der Frau. Das Verb «danken» verlangt den Dativ. Das Bezugswort «die Frau» steht im Hauptsatz zwar im Nominativ, doch das legt den Fall im Relativsatz nicht fest.')]},
  {context:'Ich danke ihr. Ihr Bruder lächelt.',instruction:'Bestimme die Art von «ihr» in beiden Sätzen. Beachte, ob es allein steht oder eine Zugehörigkeit ausdrückt.',fields:[
- pronounField('«ihr» in «Ich danke ihr»','Personalpronomen','Hier steht «ihr» für eine Person: Wem danke ich? Ihr. Es ist ein Personalpronomen im Dativ.'),
- pronounField('«Ihr» in «Ihr Bruder»','Possessivpronomen','Hier bezeichnet «ihr» die Zugehörigkeit des Bruders zu einer Person. Es begleitet das Nomen und ist in diesem Lernmodell ein Possessivpronomen.')]},
+ pronounField('«ihr» in «Ich danke ihr»','Personalpronomen','Wem danke ich? Das Personalpronomen «ihr» steht hier im Dativ und ersetzt zum Beispiel «der Freundin».'),
+ pronounField('«Ihr» in «Ihr Bruder»','Possessivpronomen','Wessen Bruder lächelt? In «Ihr Bruder» zeigt «Ihr» eine familiäre Beziehung an. Wir ordnen diesen Begleiter als Possessivpronomen ein.')]},
  {context:'Ich wasche mich. Ich wasche mir die Hände.',instruction:'Beide genannten Wörter sind Reflexivpronomen. Bestimme ihren jeweiligen Fall.',fields:[
  caseField('Fall von «mich»','Akkusativ','Wen wasche ich? Mich. Das Reflexivpronomen ist hier das Akkusativobjekt.'),
- caseField('Fall von «mir»','Dativ','Wem wasche ich die Hände? Mir. «Die Hände» ist bereits das Akkusativobjekt; «mir» steht im Dativ.')]},
+ caseField('Fall von «mir»','Dativ','Wem wasche ich die Hände? Mir. Die Wortgruppe «die Hände» ist das Akkusativobjekt. Das Pronomen «mir» steht im Dativ.')]},
  {context:'Der Mann, der winkt, kommt näher.',instruction:'Unterscheide das erste «Der» vor «Mann» vom zweiten «der» vor «winkt».',fields:[
  selectField('Erstes «Der» vor «Mann»','Artikel',['Artikel','Relativpronomen','Demonstrativpronomen'],'Das erste «Der» begleitet direkt das Nomen «Mann»: bestimmter Artikel. Artikel werden hier als eigene Wortart behandelt.'),
  selectField('Zweites «der» vor «winkt»','Relativpronomen',['Artikel','Relativpronomen','Demonstrativpronomen'],'Das zweite «der» steht für den Mann und leitet einen Relativsatz ein. Es begleitet kein Nomen und ist ein Relativpronomen.')]}]}
@@ -140,22 +140,22 @@ const review = (() => {
  p('meinen','Possessivpronomen','Der Stift gehört mir. Wir zählen auch besitzanzeigende Begleiter zu den Possessivpronomen.')),
  step('Jemand hat ihn gefunden.','Bestimme beide Pronomen.',
  p('Jemand','Indefinitpronomen','Die Person bleibt unbestimmt.'),
- p('ihn','Personalpronomen','«Ihn» ersetzt den Stift. Es ist die Akkusativform von «er».')),
- step('Von allen Stiften nehme ich diesen, der besonders fein schreibt.','Unterscheide die beiden Verweise.',
+ p('ihn','Personalpronomen','Das Pronomen «ihn» steht für «den Stift». Es ist die Akkusativform von «er».')),
+ step('Von allen Stiften nehme ich diesen, der besonders fein schreibt.','Bestimme die Pronomenarten von «diesen» und «der».',
  p('diesen','Demonstrativpronomen','Mit «diesen» zeige ich auf einen ganz bestimmten Stift.'),
- p('der','Relativpronomen','«Der» leitet den Relativsatz ein und steht dort für den gewählten Stift.'))),
+ p('der','Relativpronomen','Das Wort «der» leitet den Relativsatz ein und steht dort für den gewählten Stift.'))),
  round('Vier Fälle & Fehlersätze','Bestimme den Fall im jeweiligen Teilsatz. Die Satzposition allein verrät ihn nicht.',
  step('Dem Kind zeigt die Schwester des Nachbarn einen Trick.','Bestimme die Fälle der vier Wortgruppen.',
  k('Dem Kind','Dativ','Wem zeigt sie etwas? Dem Kind. Auch am Satzanfang bleibt es Dativ.'),
- k('die Schwester','Nominativ','Wer zeigt den Trick? Die Schwester ist das Subjekt.'),
- k('des Nachbarn','Genitiv','Wessen Schwester? Die des Nachbarn.'),
- k('einen Trick','Akkusativ','Was zeigt sie? Einen Trick. Die Ersatzprobe «den Trick» macht den Akkusativ sichtbar.')),
+ k('die Schwester','Nominativ','Wer zeigt den Trick? Die ganze Wortgruppe «die Schwester des Nachbarn» ist das Subjekt. Ihr Kern «Schwester» steht im Nominativ.'),
+ k('des Nachbarn','Genitiv','Wessen Schwester zeigt den Trick? Das Genitivattribut «des Nachbarn» gehört zum Nomen «Schwester».'),
+ k('einen Trick','Akkusativ','Was zeigt sie? Einen Trick. Die Endung von «einen» zeigt den Akkusativ Singular an.')),
  step('Das sind die Kinder, dessen Hund wir suchen.','Ersetze nur das falsche Wort und bestimme seine korrekte Form.',
  t('Ersatz für «dessen»','deren','«Kinder» steht im Plural. Deshalb heisst es «die Kinder, deren Hund …».'),
- p('Pronomenart','Relativpronomen','Das Wort verbindet den Relativsatz mit «Kinder».'),
- k('Fall des Pronomens','Genitiv','Wessen Hund? Der Hund der Kinder. «Hund» selbst ist das Objekt zu «suchen».')),
+ p('Pronomenart','Relativpronomen','Das Pronomen verweist auf das Bezugswort «Kinder» und leitet den Relativsatz ein.'),
+ k('Fall des Pronomens','Genitiv','Wessen Hund? Der Hund der Kinder. Die ganze Gruppe «deren Hund» ist das Akkusativobjekt zu «suchen».')),
  step('Die Frau, die du hilfst, winkt.','Korrigiere nur das zweite «die».',
- t('Ersatzwort','der','Wem hilfst du? Der Frau. «Helfen» verlangt im Relativsatz den Dativ.'))),
+ t('Ersatzwort','der','Wem hilfst du? Der Frau. Das Verb «helfen» verlangt auch im Relativsatz den Dativ.'))),
  round('Deklination & Steigerung','Prüfe zuerst den Fall. Bei der Steigerung hilft es, die drei Formen als Reihe zu lernen.',
  step('Wir fahren mit ___ ___ Zug.','Setze «ein» und «schnell» in der richtigen Form ein.',
  t('ein','einem','«Mit» verlangt den Dativ. Es heisst «mit einem Zug».'),
@@ -165,35 +165,35 @@ const review = (() => {
  t('alt · Superlativ','am ältesten','Zwischen «t» und «-sten» steht ein «e».'),
  t('dunkel · Komparativ','dunkler','Bei «dunkel» entfällt das «e» vor dem «l».'),
  t('dunkel · Superlativ','am dunkelsten','Im Superlativ bleibt das «e» von «dunkel» erhalten.')),
- step('Mit oder ohne Umlaut?','Wähle den Komparativ.',
+ step('Mit oder ohne Umlaut?','Wähle den Komparativ für den Satz «Das ist noch ___ als vorher.»',
  spelling('hart','härter','harter','Die Form «harter» passt zu «ein harter Stein». Die Steigerung lautet «härter».'),
  spelling('bunt','bunter','bünter','Der Stamm bleibt gleich. Bunt, bunter, am buntesten.'))),
- round('Verben & sechs Zeitformen','Betrachte die ganze Verbgruppe. «Werden» mit einem Infinitiv kann Zukunft ausdrücken, mit einem Partizip II bildet es das Vorgangspassiv.',
- verbProfile('Ihr wurdet am Bahnhof abgeholt. Bestimme «wurdet abgeholt».','2. Person','Plural','Präteritum','Passiv',['«Ihr» spricht die zweite Person an.','«Ihr» meint mehrere Angesprochene.','Die Form «wurdet» ist die Präteritumform von «werden».','Jemand holte euch ab. «Ihr» bezeichnet die Abgeholten.']),
+ round('Verben & sechs Zeitformen','Betrachte die ganze Verbgruppe. Vergleiche «wird abholen» (Futur I Aktiv) mit «wird abgeholt» (Präsens Passiv).',
+ verbProfile('Ihr wurdet am Bahnhof abgeholt. Bestimme «wurdet abgeholt».','2. Person','Plural','Präteritum','Passiv',['Mit «ihr» sprichst du andere direkt an. Das ist die zweite Person.','«Ihr» meint mehrere Angesprochene.','Die Form «wurdet» ist die Präteritumform von «werden».','Jemand holte euch ab. «Ihr» bezeichnet die Abgeholten.']),
  step('Die Reise beginnt.','Bestimme jeweils das Tempus.',
- tense('Wir sind eingestiegen.','Perfekt','«Sind» im Präsens und «eingestiegen» ergeben Perfekt.'),
- tense('Wir hatten reserviert.','Plusquamperfekt','«Hatten» steht im Präteritum und verbindet sich mit «reserviert».'),
- tense('Der Zug fährt morgen.','Präsens','«Morgen» verweist auf die Zukunft. Die Verbform «fährt» steht im Präsens.')),
+ tense('Wir sind eingestiegen.','Perfekt','Die Präsensform «sind» und das Partizip II «eingestiegen» bilden das Perfekt.'),
+ tense('Wir hatten reserviert.','Plusquamperfekt','Das Hilfsverb «hatten» steht im Präteritum. Zusammen mit «reserviert» bildet es das Plusquamperfekt.'),
+ tense('Der Zug fährt morgen.','Präsens','Das Zeitadverb «morgen» verweist auf die Zukunft. Die Verbform «fährt» steht im Präsens.')),
  step('Blick nach vorn','Unterscheide die beiden Zukunftsformen.',
  tense('Wir werden ankommen.','Futur I','Auf «werden» folgt der einfache Infinitiv «ankommen».'),
- tense('Bis dahin werden wir Bern erreicht haben.','Futur II','«Erreicht haben» ist der Infinitiv Perfekt. Mit «werden» ergibt sich Futur II.'))),
+ tense('Bis dahin werden wir Bern erreicht haben.','Futur II','Die Verbgruppe «erreicht haben» ist der Infinitiv Perfekt. Mit «werden» ergibt sich Futur II.'))),
  round('Konjugation, Partizipien & Zeitfolge','Bei trennbaren Verben steht ge- oft zwischen Vorsilbe und Stamm. Achte bei der Zeitfolge darauf, was zuerst geschah.',
  step('An der Haltestelle','Ergänze jeweils nur die fehlende Verbform.',
- t('halten · du ___ den Bus an (Präsens)','hältst','Bei «du» wechselt a zu ä. An den Stamm hält- tritt -st.'),
- t('steigen · wir ___ ein (Präteritum)','stiegen','Der Stamm wechselt von steig- zu stieg-. Im Plural kommt -en hinzu.')),
+ t('anhalten · du ___ den Bus an (Präsens)','hältst','Bei «du» wechselt «a» zu «ä». An den Stamm «hält-» tritt die Endung «-st».'),
+ t('einsteigen · wir ___ ein (Präteritum)','stiegen','Der Stamm wechselt von steig- zu stieg-. Im Plural kommt -en hinzu.')),
  step('einsteigen','Bilde beide Partizipien.',
- t('Partizip Präsens (I)','einsteigend','An den Infinitiv «einsteigen» tritt ein d.'),
+ t('Partizip Präsens (I)','einsteigend','An den Infinitiv «einsteigen» tritt ein «d».'),
  t('Partizip Perfekt (II)','eingestiegen','Die Vorsilbe «ein-» ist abtrennbar. Das ge- steht zwischen «ein» und «stiegen».')),
  step('Nachdem wir eingestiegen sind, fuhr der Bus los.','Ersetze «eingestiegen sind» durch das Plusquamperfekt. Schreibe nur die Verbgruppe in der Reihenfolge des Nebensatzes.',
- t('Korrigierte Verbgruppe','eingestiegen waren','Das Einsteigen war vor dem Losfahren abgeschlossen. «Einsteigen» bildet die Vergangenheit mit «sein», im Nebensatz steht «waren» zuletzt.'))),
+ t('Korrigierte Verbgruppe','eingestiegen waren','Das Einsteigen war vor dem Losfahren abgeschlossen. Das Plusquamperfekt von «einsteigen» bildet man mit «sein». Im Nebensatz steht «waren» am Ende.'))),
  round('Aktiv, Passiv & Modus','Behalte beim Umformen die Zeit bei. Unterscheide anschliessend Bericht, Wunsch und Aufforderung.',
  step('Das Team hat den Film gedreht.','Bilde das Vorgangspassiv im Perfekt. Beginne mit «Der Film» und nenne das Team mit «von».',
  t('Ganzer Passivsatz','Der Film ist vom Team gedreht worden.','Das Perfekt im Passiv braucht «ist … gedreht worden».',['Der Film ist von dem Team gedreht worden.'])),
  step('Die Szene wurde von Lara gefilmt.','Schreibe den ganzen Aktivsatz im Präteritum. Beginne mit «Lara».',
  t('Ganzer Aktivsatz','Lara filmte die Szene.','Die Verbgruppe «wurde gefilmt» steht im Präteritum. Im Aktiv übernimmt «filmte» diese Zeit.')),
  step('Lara sagt, sie sei bereit. Wenn sie doch hier wäre! Komm bitte sofort!','Bestimme den Modus der drei Formen.',
- mood('sei','Konjunktiv I','«Sie sei» gibt Laras Aussage indirekt wieder.'),
- mood('wäre','Konjunktiv II','«Wäre» bezeichnet hier einen unerfüllten Wunsch.'),
+ mood('sei','Konjunktiv I','Mit «sie sei» gibst du Laras Aussage indirekt wieder.'),
+ mood('wäre','Konjunktiv II','Die Form «wäre» drückt hier einen unerfüllten Wunsch aus.'),
  mood('Komm','Imperativ','Die angesprochene Person wird direkt zum Kommen aufgefordert.')),
  step('Drehtag','Bilde jeweils die fehlende Form von «haben».',
  t('Indirekte Rede im Konjunktiv I · Lara sagt, sie ___ Zeit.','habe','Die 3. Person Singular im Konjunktiv I lautet «sie habe».'),

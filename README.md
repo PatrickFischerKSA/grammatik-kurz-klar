@@ -29,7 +29,7 @@ Die 4 neuen Serien ergänzen die 9 Verbserien zu **13 Serien mit 42 Aufgabenseit
 | --- | --- | --- |
 | Verben im Text nach Person, Numerus, Tempus, Handlungsart und Modus bestimmen | 1. Verben im Text bestimmen | 3 kurze Textstellen, jeweils 5 Merkmale |
 | Alle sechs Zeitformen bestimmen | 2. Alle sechs Zeitformen erkennen | Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Futur II |
-| Indikativ, Konjunktiv und Imperativ unterscheiden | 3. Die vier Modi unterscheiden | 4 Formen im Satzkontext |
+| Indikativ, Konjunktiv und Imperativ unterscheiden | 3. Indikativ, Konjunktiv und Imperativ | 4 Formen im Satzkontext |
 | Zeitfolge anwenden und Fehler verbessern | 4. Zeitfolge anwenden & verbessern | Vorzeitigkeit, Fehlerkorrektur, Gleichzeitigkeit |
 | Partizip Präsens und Partizip Perfekt bilden | 5. Beide Partizipien bilden | 6 Formen, einschliesslich starker Verben und Ausnahmen |
 | Verben richtig konjugieren | 6. Verben passend konjugieren | 5 Formen in verschiedenen Personen, Zeiten und im Imperativ |
@@ -48,7 +48,7 @@ Die neun Verbserien enthalten **26 Aufgabenseiten und 51 Einzeleingaben**. Die Z
 - Die Übersicht zeigt bearbeitete Serien und Treffer, ohne daraus einen dauerhaften Beherrschungsgrad abzuleiten.
 - Alle Ergebnisse bleiben nur bis zum Neuladen erhalten. Tipp für morgen: Regel aus dem Kopf erklären und einen eigenen Beispielsatz bilden.
 
-Freie Satzantworten haben bewusst enge, sichtbare Vorgaben (Satzanfang, Zeit, Nennung der handelnden Person). Die Gross- und Kleinschreibung wird geprüft. Nur die Buchstabencodes für Wortarten dürfen gross oder klein eingegeben werden. Leerraum, einfache Satzzeichen sowie ß/ss werden bei der Korrektur toleriert. Umlautunterschiede bleiben relevant. Bei «vom Gärtner» wird auch «von dem Gärtner» akzeptiert. Die Korrektur ist ein festgelegter Lösungsschlüssel, keine allgemeine KI-Bewertung beliebiger Formulierungen.
+Freie Satzantworten haben bewusst enge, sichtbare Vorgaben (Satzanfang, Zeit, Nennung der handelnden Person). Die Gross- und Kleinschreibung wird geprüft. Nur die Buchstabencodes für Wortarten dürfen gross oder klein eingegeben werden. Leerraum, Kommas und ein abschliessendes Satzzeichen sowie ß/ss werden bei der Korrektur toleriert. Umlautunterschiede bleiben relevant. Bei «vom Gärtner» wird auch «von dem Gärtner» akzeptiert. Die Korrektur ist ein festgelegter Lösungsschlüssel, keine allgemeine KI-Bewertung beliebiger Formulierungen.
 
 ## Bisherige Übungen
 
