@@ -7,7 +7,7 @@ const voiceChoices=['Aktiv','Passiv'];
 const moodChoices=['Indikativ','Konjunktiv I','Konjunktiv II','Imperativ'];
 const textField=(label,answer,why,alternatives=[])=>({label,answer,why,alternatives});
 const selectField=(label,answer,choices,why)=>({label,answer,choices,why,alternatives:[]});
-const verbProfile=(context,person,number,tense,voice,why)=>({context,instruction:'Bestimme die vollständige Verbgruppe nach allen fünf Merkmalen.',fields:[
+const verbProfile=(context,person,number,tense,voice,why)=>({context,instruction:'Bestimme die Merkmale der genannten Verbgruppe.',fields:[
  selectField('Person',person,personChoices,why[0]),selectField('Numerus',number,numberChoices,why[1]),selectField('Tempus',tense,tenseChoices,why[2]),selectField('Handlungsart',voice,voiceChoices,why[3]),selectField('Modus','Indikativ',moodChoices,'Die Aussage steht als Feststellung im Indikativ; sie ist weder Aufforderung noch Konjunktiv.')]});
 const verbSeries=[
  {id:'verbprofil',title:'Verben im Text bestimmen',goal:'Person · Numerus · Tempus · Aktiv/Passiv · Modus',minutes:'3–4',rule:'Bestimme zuerst Subjekt und konjugierte Form. Für Tempus und Passiv brauchst du die ganze Verbgruppe.',steps:[
@@ -113,18 +113,132 @@ const pronounSeries=[
 ];
 verbSeries.push(...pronounSeries);
 
+const review = (() => {
+ const step=(context,instruction,...fields)=>({context,instruction,fields});
+ const t=textField,p=pronounField,k=caseField,s=selectField;
+ const round=(title,rule,...steps)=>({title,rule,steps});
+ const word=(label,answer,why)=>t(label,answer,why);
+ const tense=(label,answer,why)=>s(label,answer,tenseChoices,why);
+ const mood=(label,answer,why)=>s(label,answer,moodChoices,why);
+ const spelling=(label,a,b,why)=>s(label,a,[a,b].sort(),why);
+ return [
+ round('Wortarten & Grossschreibung','Prüfe, ob ein Adjektiv ein Nomen begleitet oder selbst wie ein Nomen verwendet wird.',
+ step('Sie öffnet die schwere Tür vorsichtig.','Gib pro Wort einen Buchstaben ein. N = Nomen · V = Verb · A = Adjektiv · R = Artikel · P = Pronomen · T = Partikel',
+ word('Sie','P','«Sie» steht für eine Person.'),
+ word('öffnet','V','Du kannst das Verb konjugieren. Ich öffne, sie öffnet.'),
+ word('die','R','«Die» ist der bestimmte Artikel zu «Tür».'),
+ word('schwere','A','Das Adjektiv beschreibt die Tür und trägt die Endung -e.'),
+ word('Tür','N','Man kann den Plural bilden. Eine Tür, zwei Türen.'),
+ word('vorsichtig','A','«Vorsichtig» beschreibt hier das Öffnen. Die Probe «eine vorsichtige Bewegung» zeigt die Wortart Adjektiv.')),
+ step('Heute passiert etwas ___. Danach hören wir eine ___ Geschichte.','Wähle die passende Schreibung.',
+ spelling('etwas …','Seltsames','seltsames','Das Adjektiv steht für eine Sache. In «etwas Seltsames» ist es nominalisiert.'),
+ spelling('eine … Geschichte','seltsame','Seltsame','Das Adjektiv begleitet «Geschichte» und bleibt klein.'))),
+ round('Sieben Pronomenarten','Achte darauf, ob das Wort auf eine Person zurückverweist, eine Zugehörigkeit ausdrückt oder einen Nebensatz einleitet.',
+ step('Wer hat sich meinen Stift ausgeliehen?','Bestimme die Pronomenarten.',
+ p('Wer','Interrogativpronomen','«Wer» fragt nach einer Person.'),
+ p('sich','Reflexivpronomen','Das Wort bezieht sich auf die Person zurück, die den Stift ausleiht.'),
+ p('meinen','Possessivpronomen','Der Stift gehört mir. Wir zählen auch besitzanzeigende Begleiter zu den Possessivpronomen.')),
+ step('Jemand hat ihn gefunden.','Bestimme beide Pronomen.',
+ p('Jemand','Indefinitpronomen','Die Person bleibt unbestimmt.'),
+ p('ihn','Personalpronomen','«Ihn» ersetzt den Stift. Es ist die Akkusativform von «er».')),
+ step('Von allen Stiften nehme ich diesen, der besonders fein schreibt.','Unterscheide die beiden Verweise.',
+ p('diesen','Demonstrativpronomen','Mit «diesen» zeige ich auf einen ganz bestimmten Stift.'),
+ p('der','Relativpronomen','«Der» leitet den Relativsatz ein und steht dort für den gewählten Stift.'))),
+ round('Vier Fälle & Fehlersätze','Bestimme den Fall im jeweiligen Teilsatz. Die Satzposition allein verrät ihn nicht.',
+ step('Dem Kind zeigt die Schwester des Nachbarn einen Trick.','Bestimme die Fälle der vier Wortgruppen.',
+ k('Dem Kind','Dativ','Wem zeigt sie etwas? Dem Kind. Auch am Satzanfang bleibt es Dativ.'),
+ k('die Schwester','Nominativ','Wer zeigt den Trick? Die Schwester ist das Subjekt.'),
+ k('des Nachbarn','Genitiv','Wessen Schwester? Die des Nachbarn.'),
+ k('einen Trick','Akkusativ','Was zeigt sie? Einen Trick. Die Ersatzprobe «den Trick» macht den Akkusativ sichtbar.')),
+ step('Das sind die Kinder, dessen Hund wir suchen.','Ersetze nur das falsche Wort und bestimme seine korrekte Form.',
+ t('Ersatz für «dessen»','deren','«Kinder» steht im Plural. Deshalb heisst es «die Kinder, deren Hund …».'),
+ p('Pronomenart','Relativpronomen','Das Wort verbindet den Relativsatz mit «Kinder».'),
+ k('Fall des Pronomens','Genitiv','Wessen Hund? Der Hund der Kinder. «Hund» selbst ist das Objekt zu «suchen».')),
+ step('Die Frau, die du hilfst, winkt.','Korrigiere nur das zweite «die».',
+ t('Ersatzwort','der','Wem hilfst du? Der Frau. «Helfen» verlangt im Relativsatz den Dativ.'))),
+ round('Deklination & Steigerung','Prüfe zuerst den Fall. Bei der Steigerung hilft es, die drei Formen als Reihe zu lernen.',
+ step('Wir fahren mit ___ ___ Zug.','Setze «ein» und «schnell» in der richtigen Form ein.',
+ t('ein','einem','«Mit» verlangt den Dativ. Es heisst «mit einem Zug».'),
+ t('schnell','schnellen','«Einem» trägt schon die Dativendung. Das Adjektiv endet auf -en.')),
+ step('alt · dunkel','Bilde die Vergleichsformen. Schreibe den Superlativ mit «am».',
+ t('alt · Komparativ','älter','Das a wird im Komparativ zum ä.'),
+ t('alt · Superlativ','am ältesten','Nach dem t kommt ein e vor -sten.'),
+ t('dunkel · Komparativ','dunkler','Bei «dunkel» entfällt das e vor dem l.'),
+ t('dunkel · Superlativ','am dunkelsten','Im Superlativ bleibt das e von «dunkel» erhalten.')),
+ step('Mit oder ohne Umlaut?','Wähle den Komparativ.',
+ spelling('hart','härter','harter','«Harter» passt zu «ein harter Stein». Die Steigerung lautet «härter».'),
+ spelling('bunt','bunter','bünter','Der Stamm bleibt gleich. Bunt, bunter, am buntesten.'))),
+ round('Verben & sechs Zeitformen','Betrachte die ganze Verbgruppe. «Werden» mit einem Infinitiv kann Zukunft ausdrücken, mit einem Partizip II bildet es das Vorgangspassiv.',
+ verbProfile('Ihr wurdet am Bahnhof abgeholt. Bestimme «wurdet abgeholt».','2. Person','Plural','Präteritum','Passiv',['«Ihr» spricht die zweite Person an.','«Ihr» meint mehrere Angesprochene.','«Wurdet» ist die Präteritumform von «werden».','Jemand holte euch ab. «Ihr» bezeichnet die Abgeholten.']),
+ step('Die Reise beginnt.','Bestimme jeweils das Tempus.',
+ tense('Wir sind eingestiegen.','Perfekt','«Sind» im Präsens und «eingestiegen» ergeben Perfekt.'),
+ tense('Wir hatten reserviert.','Plusquamperfekt','«Hatten» steht im Präteritum und verbindet sich mit «reserviert».'),
+ tense('Der Zug fährt morgen.','Präsens','«Morgen» verweist auf die Zukunft. Die Verbform «fährt» steht im Präsens.')),
+ step('Blick nach vorn','Unterscheide die beiden Zukunftsformen.',
+ tense('Wir werden ankommen.','Futur I','Auf «werden» folgt der einfache Infinitiv «ankommen».'),
+ tense('Bis dahin werden wir Bern erreicht haben.','Futur II','«Erreicht haben» ist der Infinitiv Perfekt. Mit «werden» ergibt sich Futur II.'))),
+ round('Konjugation, Partizipien & Zeitfolge','Bei trennbaren Verben steht ge- oft zwischen Vorsilbe und Stamm. Achte bei der Zeitfolge darauf, was zuerst geschah.',
+ step('An der Haltestelle','Ergänze jeweils nur die fehlende Verbform.',
+ t('halten · du ___ den Bus an (Präsens)','hältst','Bei «du» wechselt a zu ä. An den Stamm hält- tritt -st.'),
+ t('steigen · wir ___ ein (Präteritum)','stiegen','Der Stamm wechselt von steig- zu stieg-. Im Plural kommt -en hinzu.')),
+ step('einsteigen','Bilde beide Partizipien.',
+ t('Partizip Präsens (I)','einsteigend','An den Infinitiv «einsteigen» tritt ein d.'),
+ t('Partizip Perfekt (II)','eingestiegen','«Ein» ist abtrennbar. Das ge- steht zwischen «ein» und «stiegen».')),
+ step('Nachdem wir eingestiegen sind, fuhr der Bus los.','Ersetze «eingestiegen sind» durch das Plusquamperfekt. Schreibe nur die Verbgruppe in der Reihenfolge des Nebensatzes.',
+ t('Korrigierte Verbgruppe','eingestiegen waren','Das Einsteigen war vor dem Losfahren abgeschlossen. «Einsteigen» bildet die Vergangenheit mit «sein», im Nebensatz steht «waren» zuletzt.'))),
+ round('Aktiv, Passiv & Modus','Behalte beim Umformen die Zeit bei. Unterscheide anschliessend Bericht, Wunsch und Aufforderung.',
+ step('Das Team hat den Film gedreht.','Bilde das Vorgangspassiv im Perfekt. Beginne mit «Der Film» und nenne das Team mit «von».',
+ t('Ganzer Passivsatz','Der Film ist vom Team gedreht worden.','Das Perfekt im Passiv braucht «ist … gedreht worden».',['Der Film ist von dem Team gedreht worden.'])),
+ step('Die Szene wurde von Lara gefilmt.','Schreibe den ganzen Aktivsatz im Präteritum. Beginne mit «Lara».',
+ t('Ganzer Aktivsatz','Lara filmte die Szene.','«Wurde gefilmt» ist Präteritum. Im Aktiv übernimmt «filmte» diese Zeit.')),
+ step('Lara sagt, sie sei bereit. Wenn sie doch hier wäre! Komm bitte sofort!','Bestimme den Modus der drei Formen.',
+ mood('sei','Konjunktiv I','«Sie sei» gibt Laras Aussage indirekt wieder.'),
+ mood('wäre','Konjunktiv II','«Wäre» bezeichnet hier einen unerfüllten Wunsch.'),
+ mood('Komm','Imperativ','Die angesprochene Person wird direkt zum Kommen aufgefordert.')),
+ step('Drehtag','Bilde jeweils die fehlende Form von «haben».',
+ t('Indirekte Rede im Konjunktiv I · Lara sagt, sie ___ Zeit.','habe','Die 3. Person Singular im Konjunktiv I lautet «sie habe».'),
+ t('Irrealer Wunsch im Konjunktiv II · Wenn ich doch Zeit ___!','hätte','Im Konjunktiv II erhält «hatte» einen Umlaut.')))
+ ].map((r,i)=>({...r,id:'r'+(i+1),group:'review'}));
+})();
+
+function renderReview(){
+ const done=review.filter(r=>seriesState.has(r.id));
+ const next=review.find(r=>!seriesState.has(r.id));
+ $('rounds').replaceChildren();
+ review.forEach((r,i)=>{
+  const score=seriesState.get(r.id);
+  const button=el('button');
+  button.dataset.round=r.id;
+  button.append(el('span',String(i+1),'key'),el('span',r.title),el('small',score?'✓ '+score.correct+'/'+score.total:'→'));
+  button.onclick=()=>startSeries(r.id);
+  $('rounds').append(button);
+ });
+ $('rep-score').textContent=done.length+' von 7 Runden abgeschlossen'+(done.length?' · '+done.reduce((n,r)=>n+seriesState.get(r.id).correct,0)+' von '+done.reduce((n,r)=>n+seriesState.get(r.id).total,0)+' im ersten Versuch richtig':'');
+ $('resume').hidden=!next;
+ $('resume').textContent=done.length?'Repetition fortsetzen →':'Repetition starten →';
+ $('resume').onclick=()=>startSeries(next.id);
+}
 const seriesState=new Map();
 let activeSeries=null,seriesQueue=[],seriesIndex=0,seriesFields=[],seriesAnswers=[],seriesRetry=false;
 const viewIds=['intro','exercise','extra','summary','series','series-result'];
 function showSeriesView(id){viewIds.forEach(view=>$(view).hidden=view!==id);}
 function el(tag,content,className){const element=document.createElement(tag);if(content!==undefined)element.textContent=content;if(className)element.className=className;return element;}
-function renderLandscape(){const grid=$('series-grid'),pronounGrid=$('pronoun-grid');grid.replaceChildren();pronounGrid.replaceChildren();verbSeries.forEach((series,i)=>{const card=el('article',undefined,'series-card');card.append(el('p',`${series.label||('Lernziel '+(i<3?'1':i===3?'2':i===4?'3':i===5?'4':i===6?'5':'6'))} · ${series.minutes} Min.`,'eyebrow'),el('h2',series.group==='pronouns'?series.title:`${i+1}. ${series.title}`),el('p',series.goal));const result=seriesState.get(series.id);card.append(el('p',result?`Bearbeitet: ${result.correct}/${result.total} Eingaben beim ersten Versuch${result.retry!==undefined?` · Wiederholung: ${result.retry}/${result.retryTotal}`:''}`:`${series.steps.length} kleine Aufgaben · noch offen`,'series-state'));const button=el('button',result?'Erneut üben →':'Serie starten →','primary');button.type='button';button.dataset.series=series.id;button.addEventListener('click',()=>startSeries(series.id));card.append(button);(series.group==='pronouns'?pronounGrid:grid).append(card);});$('landscape-status').textContent=`${seriesState.size} von ${verbSeries.length} Serien bearbeitet · Ergebnisse bleiben bis zum Neuladen.`;}
-function startSeries(id,retry=false){activeSeries=verbSeries.find(s=>s.id===id);seriesRetry=retry;seriesIndex=0;const previous=seriesAnswers;seriesAnswers=[];seriesQueue=retry?activeSeries.steps.map((step,stepIndex)=>({...step,original:stepIndex,fields:step.fields.filter((field,fieldIndex)=>previous.some(a=>a.step===stepIndex&&a.field===fieldIndex&&!a.ok)).map(field=>({...field,original:step.fields.indexOf(field)}))})).filter(step=>step.fields.length):activeSeries.steps.map((step,i)=>({...step,original:i,fields:step.fields.map((f,j)=>({...f,original:j}))}));showSeriesView('series');renderSeriesStep();}
-function renderSeriesStep(){const step=seriesQueue[seriesIndex];seriesFields=[];$('series-label').textContent=activeSeries.title;$('series-title').textContent=seriesRetry?'Wende die Regel noch einmal an.':`Aufgabe ${seriesIndex+1}`;$('series-context').textContent=step.context;$('series-instruction').textContent=step.instruction;$('series-position').textContent=`${seriesIndex+1} von ${seriesQueue.length}`;$('series-mode').textContent=seriesRetry?'Fehler gezielt wiederholen':'Erster Versuch';$('series-progress').max=seriesQueue.length;$('series-progress').value=seriesIndex;$('series-notice').textContent='';$('series-next').hidden=true;$('series-check').hidden=false;$('series-fields').replaceChildren();step.fields.forEach(field=>{const row=el('div',undefined,'series-entry'),id=`series-input-${seriesFields.length}`,label=el('label',field.label);label.htmlFor=id;const input=document.createElement(field.choices?'select':'input');input.id=id;if(field.choices){input.append(new Option('Bitte auswählen …',''));field.choices.forEach(value=>input.append(new Option(value,value)));}else{input.autocomplete='off';input.spellcheck=false;}const feedback=el('p',undefined,'field-feedback');feedback.id=id+'-feedback';feedback.setAttribute('role','status');input.setAttribute('aria-describedby',feedback.id);row.append(label,input,feedback);$('series-fields').append(row);const state={...field,input,feedback,done:false};seriesFields.push(state);input.addEventListener('change',()=>checkSeriesField(state));input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!field.choices){event.preventDefault();checkSeriesField(state);if(state.done){const next=seriesFields.find(f=>!f.done);if(next)next.input.focus();else $('series-next').focus();}}});});$('series-title').focus();}
+function renderLandscape(){renderReview();const grid=$('series-grid'),pronounGrid=$('pronoun-grid');grid.replaceChildren();pronounGrid.replaceChildren();verbSeries.forEach((series,i)=>{const card=el('article',undefined,'series-card');card.append(el('p',`${series.label||('Lernziel '+(i<3?'1':i===3?'2':i===4?'3':i===5?'4':i===6?'5':'6'))} · ${series.minutes} Min.`,'eyebrow'),el('h2',series.group==='pronouns'?series.title:`${i+1}. ${series.title}`),el('p',series.goal));const result=seriesState.get(series.id);card.append(el('p',result?`Bearbeitet: ${result.correct}/${result.total} Eingaben beim ersten Versuch${result.retry!==undefined?` · Wiederholung: ${result.retry}/${result.retryTotal}`:''}`:`${series.steps.length} kleine Aufgaben · noch offen`,'series-state'));const button=el('button',result?'Erneut üben →':'Serie starten →','primary');button.type='button';button.dataset.series=series.id;button.addEventListener('click',()=>startSeries(series.id));card.append(button);(series.group==='pronouns'?pronounGrid:grid).append(card);});$('landscape-status').textContent=`${verbSeries.filter(v=>seriesState.has(v.id)).length} von ${verbSeries.length} Serien bearbeitet · Ergebnisse bleiben bis zum Neuladen.`;}
+function startSeries(id,retry=false){activeSeries=[...review,...verbSeries].find(s=>s.id===id);seriesRetry=retry;seriesIndex=0;const previous=seriesAnswers;seriesAnswers=[];seriesQueue=retry?activeSeries.steps.map((step,stepIndex)=>({...step,original:stepIndex,fields:step.fields.filter((field,fieldIndex)=>previous.some(a=>a.step===stepIndex&&a.field===fieldIndex&&!a.ok)).map(field=>({...field,original:step.fields.indexOf(field)}))})).filter(step=>step.fields.length):activeSeries.steps.map((step,i)=>({...step,original:i,fields:step.fields.map((f,j)=>({...f,original:j}))}));showSeriesView('series');renderSeriesStep();}
+function renderSeriesStep(){const step=seriesQueue[seriesIndex];seriesFields=[];$('series-label').textContent=(activeSeries.group==='review'?'Repetition · Runde '+(review.indexOf(activeSeries)+1)+' · ':'')+activeSeries.title;$('series-title').textContent=seriesRetry?'Wende die Regel noch einmal an.':`Aufgabe ${seriesIndex+1}`;$('series-context').textContent=step.context;$('series-instruction').textContent=step.instruction;$('series-position').textContent=`${seriesIndex+1} von ${seriesQueue.length}`;$('series-mode').textContent=seriesRetry?'Fehler gezielt wiederholen':'Erster Versuch';$('series-progress').max=seriesQueue.length;$('series-progress').value=seriesIndex;$('series-notice').textContent='';$('series-next').hidden=true;$('series-check').hidden=false;$('series-fields').replaceChildren();step.fields.forEach(field=>{const row=el('div',undefined,'series-entry'),id=`series-input-${seriesFields.length}`,label=el('label',field.label);label.htmlFor=id;const input=document.createElement(field.choices?'select':'input');input.id=id;if(field.choices){input.append(new Option('Bitte auswählen …',''));field.choices.forEach(value=>input.append(new Option(value,value)));}else{input.autocomplete='off';input.spellcheck=false;}const feedback=el('p',undefined,'field-feedback');feedback.id=id+'-feedback';feedback.setAttribute('role','status');input.setAttribute('aria-describedby',feedback.id);row.append(label,input,feedback);$('series-fields').append(row);const state={...field,input,feedback,done:false};seriesFields.push(state);input.addEventListener('change',()=>checkSeriesField(state));input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!field.choices){event.preventDefault();checkSeriesField(state);if(state.done){const next=seriesFields.find(f=>!f.done);if(next)next.input.focus();else $('series-next').focus();}}});});$('series-title').focus();}
 function seriesNormalise(value){return normalise(value).replace(/ß/g,'ss');}
 function checkSeriesField(field){if(field.done||!field.input.value.trim())return;field.done=true;const ok=[field.answer,...field.alternatives].some(value=>seriesNormalise(value)===seriesNormalise(field.input.value));field.input.disabled=true;field.feedback.textContent=(ok?'✓ Richtig. ':'✕ Richtig: '+field.answer+'. ')+field.why;field.feedback.className='field-feedback '+(ok?'good':'bad');seriesAnswers.push({step:seriesQueue[seriesIndex].original,field:field.original,ok,label:field.label,why:field.why,answer:field.answer});if(seriesFields.every(f=>f.done)){$('series-next').hidden=false;$('series-next').textContent=seriesIndex===seriesQueue.length-1?'Serie abschliessen →':'Weiter →';$('series-check').hidden=true;$('series-notice').textContent='Alle Eingaben geprüft. Lies die Erklärungen, bevor du weitergehst.';}}
-function finishSeries(){const correct=seriesAnswers.filter(a=>a.ok).length,total=seriesAnswers.length;if(!seriesRetry)seriesState.set(activeSeries.id,{correct,total});else{const state=seriesState.get(activeSeries.id);state.retry=correct;state.retryTotal=total;}renderLandscape();showSeriesView('series-result');const host=$('series-result');host.replaceChildren();const heading=el('h1',seriesRetry?'Gezielt wiederholt.':'Serie geschafft.');heading.id='series-result-title';heading.tabIndex=-1;host.append(el('p',activeSeries.title,'eyebrow'),heading,el('p',`${correct} / ${total}`,'result'),el('p',seriesRetry?'Eingaben in der Wiederholung richtig. Dein Ergebnis im ersten Versuch bleibt in der Übersicht erhalten.':'Eingaben beim ersten Versuch richtig. Die Übersicht zeigt dir, welche Serien du bearbeitet hast.'));const card=el('div',undefined,'card');card.append(el('h2','Die Regel zum Mitnehmen'),el('p',activeSeries.rule));const wrong=seriesAnswers.filter(a=>!a.ok);if(wrong.length){const list=el('ul',undefined,'recap');const seen=new Set();wrong.forEach(a=>{if(!seen.has(a.why)){seen.add(a.why);list.append(el('li',a.why));}});card.append(list);}host.append(card);const actions=el('div',undefined,'result-actions');if(wrong.length&&!seriesRetry){const retry=el('button','Nur Fehler wiederholen →','primary');retry.type='button';retry.addEventListener('click',()=>startSeries(activeSeries.id,true));actions.append(retry);}const home=el('button','Zur Lernlandschaft','textbutton');home.addEventListener('click',seriesHome);const again=el('button','Ganze Serie neu starten','textbutton');again.addEventListener('click',()=>startSeries(activeSeries.id));actions.append(home,again);host.append(actions,el('p','Für morgen: Erkläre die Regel aus dem Kopf und bilde einen eigenen Beispielsatz.','muted extra-link'));heading.focus();}
-function seriesHome(){showSeriesView('intro');renderLandscape();$('landscape-status').tabIndex=-1;$('landscape-status').focus();}
+function finishSeries(){const correct=seriesAnswers.filter(a=>a.ok).length,total=seriesAnswers.length;if(!seriesRetry)seriesState.set(activeSeries.id,{correct,total});else{const state=seriesState.get(activeSeries.id);state.retry=correct;state.retryTotal=total;}renderLandscape();showSeriesView('series-result');const host=$('series-result');host.replaceChildren();const heading=el('h1',seriesRetry?'Gezielt wiederholt.':'Serie geschafft.');heading.id='series-result-title';heading.tabIndex=-1;host.append(el('p',activeSeries.title,'eyebrow'),heading,el('p',`${correct} / ${total}`,'result'),el('p',seriesRetry?'Eingaben in der Wiederholung richtig. Dein Ergebnis im ersten Versuch bleibt in der Übersicht erhalten.':'Eingaben beim ersten Versuch richtig. Die Übersicht zeigt dir, welche Serien du bearbeitet hast.'));const card=el('div',undefined,'card');card.append(el('h2','Die Regel zum Mitnehmen'),el('p',activeSeries.rule));const wrong=seriesAnswers.filter(a=>!a.ok);if(wrong.length){const list=el('ul',undefined,'recap');const seen=new Set();wrong.forEach(a=>{if(!seen.has(a.why)){seen.add(a.why);list.append(el('li',a.why));}});card.append(list);}host.append(card);const actions=el('div',undefined,'result-actions');if(wrong.length&&!seriesRetry){const retry=el('button','Nur Fehler wiederholen →','primary');retry.type='button';retry.addEventListener('click',()=>startSeries(activeSeries.id,true));actions.append(retry);}const home=el('button','Zur Lernlandschaft','textbutton');home.addEventListener('click',seriesHome);const again=el('button','Ganze Serie neu starten','textbutton');again.addEventListener('click',()=>startSeries(activeSeries.id));if(activeSeries.group==='review'){
+ const pending=review.find(r=>!seriesState.has(r.id));
+ if(pending){
+  const next=el('button','Weiter zu Runde '+(review.indexOf(pending)+1)+' →','primary');
+  next.onclick=()=>startSeries(pending.id);
+  actions.append(next);
+ }else host.append(el('p','Alle sieben Runden abgeschlossen. '+$('rep-score').textContent.split(' · ')[1]+'.','rule'));
+ home.textContent='Zur Repetition';
+}
+actions.append(home,again);host.append(actions,el('p','Für morgen: Erkläre die Regel aus dem Kopf und bilde einen eigenen Beispielsatz.','muted extra-link'));heading.focus();}
+function seriesHome(){showSeriesView('intro');renderLandscape();if(activeSeries?.group==='review'){activeSeries=null;$('rep-title').focus();return;}$('landscape-status').tabIndex=-1;$('landscape-status').focus();}
 $('series-home').addEventListener('click',seriesHome);
 $('series-form').addEventListener('submit',event=>{event.preventDefault();seriesFields.forEach(checkSeriesField);const missing=seriesFields.find(f=>!f.done);if(missing){$('series-notice').textContent='Bitte fülle auch die übrigen Felder aus.';missing.input.focus();}else $('series-next').focus();});
 $('series-next').addEventListener('click',()=>{seriesIndex++;if(seriesIndex<seriesQueue.length)renderSeriesStep();else finishSeries();});

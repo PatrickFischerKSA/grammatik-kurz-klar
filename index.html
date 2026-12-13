@@ -10,17 +10,30 @@
 
 .extra-layout{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:20px;align-items:start}.legend{border:1px solid #c8d5c2;border-radius:12px;padding:16px;background:#f0f4e6}.legend h3{margin:0 0 10px;font-size:16px}.legend p{font-size:14px;margin:6px 0}.wordrow{display:grid;grid-template-columns:minmax(75px,1fr) 62px;gap:8px;align-items:center;border-bottom:1px solid #e0e6d9;padding:10px 0}.wordrow .field-feedback{grid-column:1/-1}.entry{margin:18px 0}.entry label{display:block;font-weight:650;margin-bottom:6px}input,select{font:inherit;border:1px solid #9daf9a;background:white;color:#183a32;border-radius:7px;padding:10px;width:100%;min-height:46px}input:focus-visible,select:focus-visible{outline:3px solid #d18d1e;outline-offset:2px}input:disabled,select:disabled{opacity:1;color:#183a32;-webkit-text-fill-color:#183a32;background:#f4f5ee}.letter{text-align:center;text-transform:uppercase}.field-feedback{font-size:14px;margin:6px 0 0}.field-feedback.good{color:#276335}.field-feedback.bad{color:#8d3c1e}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 24px}.comparison h3{grid-column:1/-1;margin:0}.comparison .entry{margin:0}.extra-link{margin-top:18px}.extra-notice{margin-top:14px;color:#8d3c1e}@media(max-width:620px){.extra-layout{grid-template-columns:1fr}.legend{grid-row:1}.comparison{grid-template-columns:1fr}}
 .series-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}.series-card{display:flex;flex-direction:column;gap:12px;padding:22px;background:#fffef9;border:1px solid #ced9c8;border-radius:16px}.series-card h2{font-size:21px;margin:0}.series-card p{font-size:14px;margin:0}.series-card button{margin-top:auto}.series-card .series-state{font-size:12px;color:#536d5b}.coverage{border:1px solid #c7d3c0;border-radius:12px;padding:16px;margin:22px 0 36px}.coverage summary{cursor:pointer;font-weight:650}.coverage li{margin:10px 0}.legacy-title{margin-top:36px}.series-position{margin-top:26px}.series-entry{margin:20px 0}.series-entry label{display:block;font-weight:650;margin-bottom:8px}.series-entry select{max-width:100%}.series-entry .field-feedback{min-height:1px}.result-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}#series-notice{color:#526d5a}select{text-overflow:ellipsis}#series-result .card p:last-child{margin-bottom:0}@media(max-width:560px){.series-grid{grid-template-columns:1fr}.series-card{padding:20px}.series-position{font-size:12px}}
+#repetition{background:#153e35;color:white;border-radius:20px;padding:clamp(16px,4vw,30px)}
+#repetition .eyebrow{color:#def19d}#rep-title{font-size:36px;margin-bottom:8px}
+#rounds button{display:flex;align-items:center;gap:10px;text-align:left;background:#fffef9;color:#153e35;width:100%;padding:10px 12px;margin:7px 0;font-size:15px;font-weight:600}
+#rounds button:hover,#resume{background:#e5eeb2;color:#153e35}
+#rounds small{margin-left:auto;white-space:nowrap}#rep-score{margin:16px 0;font-size:14px}
 </style>
 </head>
 <body>
 <main>
 <header><span class="brand">kurz & klar<span aria-hidden="true"> /</span></span><span class="tag">Deutsch · Grammatik</span></header>
 <section id="intro">
-<p class="eyebrow">Kleine Einheit. Bewusst üben.</p>
-<h1>Deine Lernlandschaft.<br>Eine kleine Serie pro Ziel.</h1>
-<p class="lead">Wähle ein Lernziel. Übe wenige Aufgaben, prüfe sofort und wiederhole gezielt deine Fehler. Neu im Fokus: Pronomenarten und Fälle. Die Serien zu allen sechs Lernzielen zum Verb bleiben ebenfalls verfügbar.</p>
+<h1>Deine Lernlandschaft</h1>
+<section id="repetition" aria-labelledby="rep-title">
+<p class="eyebrow">Grammatik · 7 kurze Runden</p>
+<h2 id="rep-title" tabindex="-1">Repetition</h2>
+<p>Wähle eine Runde oder starte mit der ersten. Pro Runde brauchst du etwa 2–4 Minuten. Fehler kannst du direkt nochmals üben.</p>
+<div id="rounds"></div>
+<p id="rep-score" role="status"></p>
+<button id="resume" class="primary">Repetition starten →</button>
+</section>
+<p class="muted">Deine Ergebnisse bleiben bis zum Neuladen sichtbar.</p>
+<h2 class="legacy-title">Einzelne Themen üben</h2>
 <p class="muted" id="landscape-status" role="status">0 von 13 Serien bearbeitet · Ergebnisse bleiben bis zum Neuladen.</p>
-<h2 class="legacy-title">Neu: Pronomen & Fälle</h2><p class="muted">Vier kurze Bestimmungsserien. Das gesuchte Wort ist in jeder Aufgabe ausdrücklich genannt.</p><div id="pronoun-grid" class="series-grid" aria-label="Bestimmungsserien zu Pronomen und Fällen"></div>
+<h2 class="legacy-title">Pronomen & Fälle</h2><p class="muted">Vier kurze Bestimmungsserien. Das gesuchte Wort ist in jeder Aufgabe ausdrücklich genannt.</p><div id="pronoun-grid" class="series-grid" aria-label="Bestimmungsserien zu Pronomen und Fällen"></div>
 <h2 class="legacy-title">Verben: die sechs Lernziele</h2>
 <div id="series-grid" class="series-grid" aria-label="Kurze Übungsserien zu den Lernzielen"></div>
 <details class="coverage"><summary>Wo finde ich welches Lernziel?</summary><p>Pronomen & Fälle: P1 Pronomenarten, P2 vier Fälle, P3 Pronomenart und Kasus zusammen, P4 typische Verwechslungen.</p><ol><li>Verben im Text bestimmen: Serien 1–3 (Person, Numerus, alle sechs Zeitformen, Aktiv/Passiv und Modi).</li><li>Zeitfolge anwenden und Fehler verbessern: Serie 4.</li><li>Partizip Präsens und Partizip Perfekt bilden: Serie 5.</li><li>Verben richtig konjugieren: Serie 6.</li><li>Aktiv ins Passiv und zurück umformen: Serie 7.</li><li>Konjunktiv I und II bilden und anwenden: Serien 8 und 9.</li></ol></details>

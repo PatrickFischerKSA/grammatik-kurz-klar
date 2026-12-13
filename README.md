@@ -4,7 +4,11 @@
 
 Kurze, einzeln startbare Übungsserien mit Sofortkorrektur und Fehlererklärungen. Die Lernlandschaft deckt alle sechs Lernziele des bereitgestellten Lernzielbildes ab. Jede neue Serie dauert etwa **2–4 Minuten**; es gibt kein Zeitlimit und keine Pflicht, alle Serien hintereinander zu bearbeiten.
 
-## Neu: Pronomen und Fälle
+## [Repetition](https://patrickfischerksa.github.io/grammatik-kurz-klar/#repetition)
+
+Sieben frei wählbare Runden mit neuen Beispielen zu Wortarten und Grossschreibung, Pronomen, Fällen, Deklination und Steigerung, Verbmerkmalen und Zeiten, Konjugation und Partizipien, Zeitfolge, Aktiv und Passiv sowie den Modi. Die Repetition hat eine eigene Auswertung. «Repetition fortsetzen» öffnet die erste noch offene Runde. Der Fortschritt gilt bis zum Neuladen.
+
+## Pronomen und Fälle
 
 Die vier neuen Serien stehen oben in der Lernlandschaft, jeweils ca. 2–3 Minuten:
 
