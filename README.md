@@ -4,6 +4,10 @@
 
 Kurze, einzeln startbare Übungsserien mit Sofortkorrektur und Fehlererklärungen. Die Lernlandschaft deckt alle sechs Lernziele des bereitgestellten Lernzielbildes ab. Jede neue Serie dauert etwa **2–4 Minuten**; es gibt kein Zeitlimit und keine Pflicht, alle Serien hintereinander zu bearbeiten.
 
+## [Probeprüfung](https://patrickfischerksa.github.io/grammatik-kurz-klar/#probepruefung)
+
+Acht Teile mit 35 Antworten. Die ersten 16 Antworten zu Pronomen und Fällen zählen je zwei Punkte. Die 19 weiteren Antworten zählen je einen Punkt. Leere Felder zählen null. Vor Abgabe werden nur die ausgefüllten Felder gezählt. Nach Abgabe erscheinen Punktestand, Lösungen und Erklärungen. Pausieren funktioniert bis zum Neuladen der Seite.
+
 ## [Repetition](https://patrickfischerksa.github.io/grammatik-kurz-klar/#repetition)
 
 Sieben frei wählbare Runden mit neuen Beispielen zu Wortarten und Grossschreibung, Pronomen, Fällen, Deklination und Steigerung, Verbmerkmalen und Zeiten, Konjugation und Partizipien, Zeitfolge, Aktiv und Passiv sowie den Modi. Die Repetition hat eine eigene Auswertung. «Repetition fortsetzen» öffnet die erste noch offene Runde. Der Fortschritt gilt bis zum Neuladen.

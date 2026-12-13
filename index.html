@@ -15,6 +15,12 @@
 #rounds button{display:flex;align-items:center;gap:10px;text-align:left;background:#fffef9;color:#153e35;width:100%;padding:10px 12px;margin:7px 0;font-size:15px;font-weight:600}
 #rounds button:hover,#resume{background:#e5eeb2;color:#153e35}
 #rounds small{margin-left:auto;white-space:nowrap}#rep-score{margin:16px 0;font-size:14px}
+#probepruefung{background:#e7efb7;border:1px solid #bcc988;padding:24px;border-radius:20px;margin-bottom:24px}
+#probepruefung h2{font-size:34px;margin-bottom:10px}
+#exam .exam-row{display:block;width:100%;margin:10px 0;text-align:left;background:#fffef9}
+#exam summary{font-weight:700;cursor:pointer}
+#exam .exam-sentence{font-size:21px;font-weight:600;margin:18px 0 12px}
+#exam .feedback{overflow-wrap:anywhere}#exam select{min-width:0}
 </style>
 </head>
 <body>
@@ -22,6 +28,13 @@
 <header><span class="brand">kurz & klar<span aria-hidden="true"> /</span></span><span class="tag">Deutsch · Grammatik</span></header>
 <section id="intro">
 <h1>Deine Lernlandschaft</h1>
+<section id="probepruefung">
+<p class="eyebrow">8 Teile · ca. 10–15 Minuten</p>
+<h2>Probeprüfung</h2>
+<p>Pronomen und Fälle zählen doppelt (32 von 51 Punkten). Für jede weitere Antwort gibt es einen Punkt. Achte bei Texteingaben auf die Gross- und Kleinschreibung.</p>
+<p><strong>Lösungen und Erklärungen siehst du erst nach der Abgabe.</strong> Du kannst bis dahin alle Antworten ändern. Beim Neuladen geht der Versuch verloren.</p>
+<button class="primary" id="exam-start">Probeprüfung starten →</button>
+</section>
 <section id="repetition" aria-labelledby="rep-title">
 <p class="eyebrow">Grammatik · 7 kurze Runden</p>
 <h2 id="rep-title" tabindex="-1">Repetition</h2>
@@ -43,6 +56,7 @@
 <p class="extra-link"><button class="textbutton" id="extra-start">Zusatzübungen öffnen →</button></p><p class="muted">2 Sätze vollständig bestimmen · 2 Fehler korrigieren · 1 Deklination · 5 Steigerungen · 5 Umlautentscheidungen. Richtzeit: 7–10 Minuten.</p>
 <div class="card"><p class="eyebrow">Dein Fokus</p><p>Wortarten · Fälle & Pronomen · Zeitfolge · Passiv · Grossschreibung</p><p class="muted">Kein Zeitdruck. Keine Anmeldung. Dein Ergebnis bleibt nur bis zum Neuladen auf dieser Seite.</p></div>
 </section>
+<section id="exam" hidden></section>
 <section id="exercise" hidden aria-labelledby="task-title">
 <div class="topline"><span id="position"></span><span id="topic"></span></div>
 <progress id="progress" max="6" value="0" aria-label="Beantwortete Aufgaben"></progress>

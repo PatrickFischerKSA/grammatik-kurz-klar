@@ -246,3 +246,129 @@ for(const sectionId of ['exercise','summary']){const button=el('button','← Zur
 const summaryObserver=new MutationObserver(()=>{if(!$('summary').hidden&&!$('summary').querySelector('[data-landscape-home]')){const button=el('button','Zur Lernlandschaft','textbutton extra-link');button.dataset.landscapeHome='true';button.addEventListener('click',seriesHome);$('summary').append(button);}});
 summaryObserver.observe($('summary'),{childList:true});
 renderLandscape();
+
+(() => {
+ const pair=(sentence,word,type,reason,kasus,probe)=>({
+  sentence, fields:[pronounField('Art von «'+word+'»',type,reason),caseField('Fall von «'+word+'»',kasus,probe)]
+ });
+ const t=textField,s=selectField;
+ const pages=[
+ ['Pronomen im Satz',
+ pair('Wem vertraut Nora?','Wem','Interrogativpronomen','Das Fragewort «Wem» fragt nach der Person, der Nora vertraut.','Dativ','Das Verb «vertrauen» verlangt den Dativ. Die Antwort könnte «ihrem Bruder» lauten.'),
+ pair('Nora packt die Tasche. Den Schlüssel behält sie.','sie','Personalpronomen','Das Pronomen «sie» steht für Nora.','Nominativ','Wer behält den Schlüssel? Sie. Das Subjekt steht hier hinter dem Verb.'),
+ pair('Nora legt sich den Schal um.','sich','Reflexivpronomen','Das Pronomen verweist auf das Subjekt Nora zurück.','Dativ','Die Probe mit «ich» macht den Fall sichtbar. Ich lege mir den Schal um. «Den Schal» ist das Akkusativobjekt.')],
+ ['Bezug und Besitz',
+ pair('Der Schüler, dessen Tasche fehlt, wartet.','dessen','Relativpronomen','Das Wort «dessen» verbindet den Relativsatz mit «der Schüler».','Genitiv','Wessen Tasche fehlt? Die Tasche des Schülers. Im Relativsatz steht «Tasche» im Nominativ, «dessen» im Genitiv.'),
+ pair('Zwei Schirme stehen zur Wahl. Ich nehme diesen.','diesen','Demonstrativpronomen','Mit «diesen» zeigt die sprechende Person auf einen bestimmten Schirm.','Akkusativ','Wen oder was nehme ich? Diesen Schirm. Die Form «dieser» wäre Nominativ.'),
+ pair('Dein Rucksack ist rot. Meiner ist blau.','Meiner','Possessivpronomen','Das Wort «Meiner» steht für «mein Rucksack» und drückt Besitz aus.','Nominativ','Wer oder was ist blau? Mein Rucksack. Die Endung -er allein ist kein Beweis für den Genitiv.')],
+ ['Fälle im Kontext',
+ pair('Die Lehrerin hat niemanden übersehen.','niemanden','Indefinitpronomen','Das Wort «niemanden» verneint, dass es eine solche Person gibt. Es gehört zu den unbestimmten Pronomen.','Akkusativ','Wen hat die Lehrerin übersehen? Niemanden. Zum Vergleich passt auch «den Schüler».'),
+ {sentence:'Trotz des Regens folgt der Hund dem Kind.',fields:[
+ caseField('Fall von «des Regens»','Genitiv','Die Form «des Regens» steht hier nach «trotz» im Genitiv. Artikel und Endung zeigen den Fall.'),
+ caseField('Fall von «dem Kind»','Dativ','Wem folgt der Hund? Dem Kind. Das Verb «folgen» verlangt den Dativ.')]}],
+ ['Verb im Text',verbProfile('Die Gäste kamen früh. Schon am Eingang wurden sie begrüsst. Bestimme «wurden begrüsst».','3. Person','Plural','Präteritum','Passiv',['Das Subjekt «sie» steht für die Gäste. Über sie wird in der dritten Person gesprochen.','Die Gäste sind mehrere Personen. Dazu passt die Pluralform «wurden».','Das Hilfsverb «wurden» steht im Präteritum.','Jemand begrüsste die Gäste. Im Vorgangspassiv werden die Gäste zum Subjekt.'])],
+ ['Zeitfolge und Verbformen',
+ {sentence:'Nachdem wir den Weg gefunden haben, liefen wir weiter.',instruction:'Ersetze «gefunden haben» durch das Plusquamperfekt. Schreibe nur die beiden Wörter in der Reihenfolge des Nebensatzes.',fields:[t('Verbgruppe','gefunden hatten','Das Finden geschah vor dem Weiterlaufen. Im Nebensatz steht «hatten» hinter dem Partizip II.')]},
+ {sentence:'Bilde die beiden Partizipien von «mitbringen» ohne Adjektivendung.',fields:[t('Partizip Präsens (I)','mitbringend','Hänge an den Infinitiv «mitbringen» ein «d» an.'),t('Partizip Perfekt (II)','mitgebracht','Das Partizip von «bringen» lautet «gebracht». Bei «mitbringen» steht «mit» davor.')]},
+ {sentence:'Ergänze jeweils die fehlende Form von «geben».',fields:[t('Präsens · Du ___ mir das Heft.','gibst','Im Präsens wechselt bei «du» das «e» zu «i». Mit der Endung -st ergibt das «gibst».'),t('Imperativ Singular · ___ mir bitte das Heft!','Gib','Die Aufforderung an eine Person lautet «Gib». Am Satzanfang steht ein grosses G.')]}],
+ ['Aktiv und Passiv',
+ {sentence:'Die Klasse hat den Saal geschmückt.',instruction:'Schreibe den ganzen Satz im Vorgangspassiv. Behalte die Zeit bei, beginne mit «Der Saal» und nenne die Klasse mit «von».',fields:[t('Passivsatz','Der Saal ist von der Klasse geschmückt worden.','Aus «hat geschmückt» wird im Perfekt des Vorgangspassivs «ist geschmückt worden». Der Saal wird zum Subjekt.')]},
+ {sentence:'Die Tür wurde von Ben geöffnet.',instruction:'Schreibe den ganzen Satz im Aktiv. Behalte die Zeit bei und beginne mit «Ben».',fields:[t('Aktivsatz','Ben öffnete die Tür.','Ben ist der Handelnde. Das Präteritum von «öffnen» lautet in der dritten Person Singular «öffnete».')]}],
+ ['Konjunktiv I und II',
+ {sentence:'«Ich bin müde», sagt Amir.',instruction:'Gib die Aussage in indirekter Rede im Konjunktiv I wieder. Ergänze nur die Lücke.',fields:[t('Amir sagt, er ___ müde.','sei','In der indirekten Rede wird aus «ich bin» hier «er sei».')]},
+ {sentence:'Du stellst dir etwas vor, das gerade unmöglich ist.',instruction:'Setze «können» im Konjunktiv II ein. Verwende die einfache Form.',fields:[t('Wenn ich doch fliegen ___!','könnte','Die Form «konnte» bezeichnet die Vergangenheit. Für den unerfüllten Wunsch brauchst du «könnte» mit Umlaut.')]}],
+ ['Wortarten und Adjektive',
+ {sentence:'Der Bach fliesst ruhig.',fields:[s('Wortart von «ruhig»','Adjektiv',['Adverb','Adjektiv','Verb'],'Die Probe «ein ruhiger Bach» zeigt die Wortart Adjektiv. Hier wird es adverbial verwendet.')]},
+ {sentence:'Wir entdecken etwas ___.',fields:[s('Passende Schreibung','Spannendes',['spannendes','Spannendes'],'Nach «etwas» steht das Adjektiv hier für eine Sache. Als nominalisiertes Adjektiv wird «Spannendes» grossgeschrieben.')]},
+ {sentence:'Ergänze die passende Form von «kalt».',fields:[t('Deklination · mit einem ___ Getränk','kalten','Nach «einem» im Dativ erhält das Adjektiv die Endung -en.'),t('Komparativ','kälter','Das «a» wird zum «ä». Für den Komparativ kommt -er hinzu.'),t('Superlativ mit «am»','am kältesten','Der Umlaut bleibt. Nach dem «t» steht ein «e» vor -sten.')]}]
+ ];
+ const host=$('exam'), start=$('exam-start');
+ let answers=new Map(),current=0,finished=false;
+ const groups=pages.map(([, ...items])=>items.flatMap(x=>x.fields));
+ const weight=i=>i<3?2:1;
+ const possible=groups.map((g,i)=>g.length*weight(i));
+ const sum=arr=>arr.reduce((a,b)=>a+b,0);
+ const max=sum(possible);
+ const count=groups.flat().length;
+ function btn(label,fn,style='textbutton'){
+  const b=el('button',label,style);b.type='button';b.onclick=fn;return b;
+ }
+ function home(){
+  host.hidden=true;$('intro').hidden=false;
+  start.textContent=finished?'Auswertung öffnen →':'Probeprüfung fortsetzen →';start.focus();
+ }
+ function open(){
+  $('intro').hidden=true;host.hidden=false;
+  if(finished)results();else show(current);
+ }
+ start.onclick=open;
+ function head(title,kicker){
+  host.replaceChildren();
+  const h=el('h2',title);h.tabIndex=-1;
+  host.append(el('p',kicker,'eyebrow'),h);
+  window.scrollTo(0,0);h.focus({preventScroll:true});
+ }
+ function filled(g){return g.filter(f=>answers.get(f)?.trim()).length}
+ function show(i){
+  current=i;
+  if(i===pages.length)return confirmPage();
+  const [title,...items]=pages[i];
+  head(title,'Probeprüfung · Teil '+(i+1)+' von '+pages.length+' · '+possible[i]+' Punkte');
+  const status=el('p','','muted');
+  function update(){status.textContent=filled(groups.flat())+' von '+count+' Antworten eingetragen · Auswertung nach Abgabe'}
+  update();host.append(status);
+  let n=0;
+  for(const item of items){
+   const card=el('div',undefined,'card');
+   card.append(el('p',item.sentence||item.context,'exam-sentence'));
+   if(item.instruction)card.append(el('p',item.instruction));
+   for(const f of item.fields){
+    const row=el('div',undefined,'entry'),label=el('label',f.label);
+    const input=el(f.choices?'select':'input');
+    input.id='exam-'+i+'-'+n++;label.htmlFor=input.id;
+    if(f.choices)input.append(new Option('Bitte auswählen …',''),...f.choices.map(x=>new Option(x,x)));
+    else{input.autocomplete='off';input.spellcheck=false;input.autocapitalize='none';input.setAttribute('autocorrect','off')}
+    input.value=answers.get(f)||'';
+    input.oninput=input.onchange=()=>{answers.set(f,input.value);update()};
+    row.append(label,input);card.append(row);
+   }
+   host.append(card);
+  }
+  const nav=el('div',undefined,'actions');
+  nav.append(btn(i?'← Zurück':'Pausieren',i?()=>show(i-1):home),btn(i===pages.length-1?'Zur Abgabeübersicht →':'Weiter →',()=>show(i+1),'primary'));
+  if(i!==pages.length-1)nav.append(btn('Übersicht',confirmPage));
+  if(i)nav.append(btn('Pausieren',home));
+  host.append(nav);
+ }
+ function confirmPage(){
+  current=pages.length;
+  head('Antworten überprüfen','Probeprüfung · Vor der Abgabe');
+  const missing=count-filled(groups.flat());
+  host.append(el('p',missing?missing+' von '+count+' Feldern sind noch leer. Leere Felder ergeben null Punkte.':'Alle Felder sind ausgefüllt.'));
+  groups.forEach((g,i)=>host.append(btn((i+1)+'. '+pages[i][0]+' · '+filled(g)+'/'+g.length+' ausgefüllt',()=>show(i),'textbutton exam-row')));
+  host.append(el('p','Du kannst jeden Teil noch ändern. Mit der Abgabe schliesst du diesen Versuch ab.'),
+   btn('Jetzt abgeben und auswerten',()=>{finished=true;results()},'primary'),btn('Pausieren',home));
+ }
+ function results(){
+  head('Deine Auswertung','Probeprüfung · Abgegeben');
+  const scores=groups.map((g,i)=>g.filter(f=>evaluateAnswer({...f,input:{value:answers.get(f)||''}}).ok).length*weight(i));
+  host.append(el('p',sum(scores)+' / '+max+' Punkte','result'),el('p','Pronomen und Fälle · '+sum(scores.slice(0,3))+'/32 Punkte'),el('p','Weitere Themen · '+sum(scores.slice(3))+'/19 Punkte'),btn('Zur Lernlandschaft',home));
+  pages.forEach(([title,...items],i)=>{
+   const section=el('details',undefined,'card');
+   section.open=scores[i]<possible[i];
+   section.append(el('summary',title+' · '+scores[i]+'/'+possible[i]+' Punkte'));
+   for(const item of items){
+    section.append(el('p',item.sentence||item.context,'exam-sentence'));
+    for(const f of item.fields){
+     const value=answers.get(f)||'';
+     const {ok,message}=evaluateAnswer({...f,input:{value}});
+     const feedback=el('div',undefined,ok?'feedback':'feedback error');
+     feedback.append(el('strong',f.label),el('p','Deine Antwort · '+(value.trim()||'Keine Angabe')),el('p',message));
+     section.append(feedback);
+    }
+   }
+   host.append(section);
+  });
+  host.append(btn('Neuen Versuch starten',()=>{answers.clear();finished=false;show(0)},'primary'),btn('Zur Lernlandschaft',home));
+ }
+})();
