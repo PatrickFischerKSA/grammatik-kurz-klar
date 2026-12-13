@@ -6,7 +6,9 @@ Kurze, einzeln startbare Übungsserien mit Sofortkorrektur und Fehlererklärunge
 
 ## [Probeprüfung](https://patrickfischerksa.github.io/grammatik-kurz-klar/#probepruefung)
 
-Acht Teile mit 35 Antworten. Die ersten 16 Antworten zu Pronomen und Fällen zählen je zwei Punkte. Die 19 weiteren Antworten zählen je einen Punkt. Leere Felder zählen null. Vor Abgabe werden nur die ausgefüllten Felder gezählt. Nach Abgabe erscheinen Punktestand, Lösungen und Erklärungen. Pausieren funktioniert bis zum Neuladen der Seite.
+[Probeprüfung 2 – Vertiefung](https://patrickfischerksa.github.io/grammatik-kurz-klar/#probepruefung-2) enthält eigene Aufgaben zu Kasuswechsel, Relativsätzen, mehrteiligen Verbformen und weiteren Lernzielen. Beide Versuche lassen sich unabhängig pausieren und auswerten.
+
+Jede Prüfung umfasst acht Teile mit 35 Antworten. Die ersten 16 Antworten zu Pronomen und Fällen zählen je zwei Punkte. Die 19 weiteren Antworten zählen je einen Punkt. Leere Felder zählen null. Vor Abgabe werden nur die ausgefüllten Felder gezählt. Nach Abgabe erscheinen Punktestand, Lösungen und Erklärungen. Pausieren funktioniert bis zum Neuladen der Seite.
 
 ## [Repetition](https://patrickfischerksa.github.io/grammatik-kurz-klar/#repetition)
 

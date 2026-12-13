@@ -282,7 +282,43 @@ renderLandscape();
  {sentence:'Wir entdecken etwas ___.',fields:[s('Passende Schreibung','Spannendes',['spannendes','Spannendes'],'Nach «etwas» steht das Adjektiv hier für eine Sache. Als nominalisiertes Adjektiv wird «Spannendes» grossgeschrieben.')]},
  {sentence:'Ergänze die passende Form von «kalt».',fields:[t('Deklination · mit einem ___ Getränk','kalten','Nach «einem» im Dativ erhält das Adjektiv die Endung -en.'),t('Komparativ','kälter','Das «a» wird zum «ä». Für den Komparativ kommt -er hinzu.'),t('Superlativ mit «am»','am kältesten','Der Umlaut bleibt. Nach dem «t» steht ein «e» vor -sten.')]}]
  ];
- const host=$('exam'), start=$('exam-start');
+ const advanced=[
+ ['Gleiche Form, anderer Fall',
+ pair('Mila betrachtet sich im Spiegel.','sich','Reflexivpronomen','Das Pronomen verweist auf das Subjekt Mila zurück.','Akkusativ','Wen betrachtet Mila? Die Probe mit «ich» ergibt «Ich betrachte mich».'),
+ pair('Mila bindet sich die Schuhe.','sich','Reflexivpronomen','Mila bindet ihre eigenen Schuhe. Das Pronomen bezieht sich auf Mila zurück.','Dativ','Wem bindet Mila die Schuhe? Die Probe ergibt «Ich binde mir die Schuhe». Die Schuhe sind das Akkusativobjekt.'),
+ pair('Die Skizze, die du ihr geschickt hast, gefällt Lea.','ihr','Personalpronomen','Das Wort «ihr» ersetzt die Empfängerin und begleitet hier kein Nomen.','Dativ','Wem hast du die Skizze geschickt? Die Empfängerin steht im Dativ. Die Skizze ist das, was du geschickt hast.')],
+ ['Pronomen im Nebensatz',
+ pair('Die Forscherinnen, deren Bericht wir lesen, sind heute zu Gast.','deren','Relativpronomen','Das Wort «deren» leitet den Relativsatz ein und verweist auf die Forscherinnen.','Genitiv','Wessen Bericht lesen wir? Den Bericht der Forscherinnen. Die ganze Gruppe «deren Bericht» steht im Akkusativ, das Pronomen selbst im Genitiv.'),
+ pair('Niemand weiss, wen die Jury ausgewählt hat.','wen','Interrogativpronomen','Der Nebensatz enthält eine indirekte Frage. Als direkte Frage lautet sie «Wen hat die Jury ausgewählt?»','Akkusativ','Die Jury wählt jemanden aus. Der Ersatz durch «den Sieger» zeigt den Akkusativ.'),
+ pair('Von den Gästen hat keiner den letzten Zug verpasst.','keiner','Indefinitpronomen','Das Pronomen «keiner» bedeutet hier «kein einziger Gast». Es verneint die Aussage für alle Gäste.','Nominativ','Wer hat den Zug verpasst? Keiner. Die Wortgruppe «von den Gästen» steht im Dativ, ist aber nicht das Subjekt.')],
+ ['Fälle und Bezugswörter',
+ {sentence:'Auf dem Tisch liegt ein Plan. Daneben legt Luis den Schlüssel auf den Stuhl.',instruction:'Bestimme jeweils den Fall der Wortgruppe nach «auf».',fields:[
+ caseField('dem Tisch','Dativ','Wo liegt der Plan? Die Ortsangabe mit «auf» steht hier im Dativ.'),
+ caseField('den Stuhl','Akkusativ','Wohin legt Luis den Schlüssel? Hier bezeichnet «auf» das Ziel. Deshalb steht «den Stuhl» im Akkusativ.')]},
+ {sentence:'Die Fotografin, ___ wir die Bilder verdanken, kennt die Kinder, ___ Porträts im Museum hängen.',instruction:'Setze pro Lücke ein passendes Relativpronomen ein. Verwende Formen von «der, die, das».',fields:[
+ t('Erste Lücke','der','Wem verdanken wir die Bilder? Der Fotografin. Das Relativpronomen steht im Dativ Singular.'),
+ t('Zweite Lücke','deren','Wessen Porträts hängen im Museum? Die der Kinder. Zum Bezugswort im Plural gehört die Genitivform «deren».')]}],
+ ['Mehrteilige Verbform',verbProfile('Als der Vorhang aufging, waren die Plätze bereits vergeben worden. Bestimme «waren vergeben worden».','3. Person','Plural','Plusquamperfekt','Passiv',['Über die Plätze wird in der dritten Person gesprochen.','Das Subjekt «die Plätze» steht im Plural. Der Vorhang gehört zum Nebensatz.','Die Vergabe war vor dem Aufgehen des Vorhangs abgeschlossen. Die Form «waren … worden» zeigt das Plusquamperfekt im Passiv.','Jemand hatte die Plätze vergeben. Das Wort «worden» kennzeichnet hier das Vorgangspassiv.'])],
+ ['Zeitfolge und unregelmässige Verben',
+ {sentence:'Nachdem der Zug ___, bemerkte ich meinen Irrtum.',instruction:'Setze «abfahren» im Plusquamperfekt ein. Schreibe nur die Verbgruppe in der Reihenfolge des Nebensatzes.',fields:[t('Verbgruppe','abgefahren war','Der Zug fuhr zuerst ab. Das Verb «abfahren» bildet hier das Plusquamperfekt mit «sein». Im Nebensatz steht «war» am Ende.')]},
+ {sentence:'Bilde die ungebeugten Partizipien von «versprechen».',fields:[t('Partizip Präsens (I)','versprechend','An den Infinitiv «versprechen» tritt ein «d».'),t('Partizip Perfekt (II)','versprochen','Die untrennbare Vorsilbe «ver-» schliesst ein zusätzliches «ge-» aus. Der Stammvokal wechselt zu «o».')]},
+ {sentence:'Ergänze die fehlende Form von «sprechen».',fields:[t('Präteritum · Ihr ___ mit der Jury.','spracht','Der Präteritumstamm «sprach-» erhält bei «ihr» die Endung «-t». Im Präsens hiesse es «ihr sprecht».'),t('Imperativ Singular · ___ bitte leiser!','Sprich','Die Aufforderung an eine Person lautet «Sprich!». Das Wort steht hier am Satzanfang.')]}],
+ ['Aktiv und Passiv in zwei Zeiten',
+ {sentence:'Die Ärztin hatte den Patienten untersucht.',instruction:'Schreibe den ganzen Satz im Vorgangspassiv derselben Zeit. Beginne mit «Der Patient» und nenne die Ärztin mit «von».',fields:[t('Passivsatz','Der Patient war von der Ärztin untersucht worden.','Das Plusquamperfekt bleibt erhalten. Aus «hatte untersucht» wird «war untersucht worden». Der Nominativ Singular lautet «der Patient».')]},
+ {sentence:'Die Entwürfe werden von der Jury geprüft werden.',instruction:'Schreibe den ganzen Satz im Aktiv derselben Zeit. Beginne mit «Die Jury».',fields:[t('Aktivsatz','Die Jury wird die Entwürfe prüfen.','Das erste «werden» bildet das Futur I, «geprüft werden» ist der Infinitiv Passiv. Im Aktiv folgt auf «wird» der Infinitiv «prüfen».')]}],
+ ['Bericht und unerfüllter Wunsch',
+ {sentence:'«Ich habe den Fehler bemerkt», erklärt Ada. → Ada erklärt, sie ___ den Fehler ___.',instruction:'Verwende den Konjunktiv I der Vergangenheit. Schreibe nur die beiden fehlenden Wörter mit einem Leerzeichen.',fields:[t('Indirekte Rede','habe bemerkt','Die dritte Person Singular von «haben» lautet im Konjunktiv I «habe». Das Partizip «bemerkt» bleibt erhalten.')]},
+ {sentence:'Gestern verpasste ich den Zug. Wenn ich doch früher ___!',instruction:'Ergänze «aufstehen» im Konjunktiv II der Vergangenheit. Schreibe nur die Verbgruppe in Satzreihenfolge.',fields:[t('Unerfüllter Wunsch','aufgestanden wäre','Das Perfekt lautet «ich bin aufgestanden». Für den unerfüllten Wunsch brauchst du «wäre». Im Nebensatz steht es am Schluss.')]}],
+ ['Wortarten und Adjektivformen',
+ {sentence:'Das Licht flackerte plötzlich und erlosch dann.',fields:[s('Wortart von «plötzlich» im verwendeten Schulmodell','Adjektiv',['Verb','Adjektiv','Partikel'],'Die Probe «ein plötzliches Geräusch» zeigt, dass sich «plötzlich» beugen lässt. Hier wird das Adjektiv adverbial verwendet.')]},
+ {sentence:'Beim ___ des Textes entdeckte sie einen Fehler.',fields:[s('Passende Schreibung','Lesen',['lesen','Lesen'],'Die Form «beim» enthält den Artikel «dem». Der Infinitiv wird hier als Nomen verwendet und grossgeschrieben.')]},
+ {sentence:'Bilde die verlangten Formen von «gross».',fields:[t('Deklination · trotz eines ___ Hindernisses','grossen','Nach «eines» erhält das Adjektiv im Genitiv Singular die Endung «-en».'),t('Komparativ','grösser','Bei der Steigerung wird «o» zu «ö».'),t('Superlativ mit «am»','am grössten','Der Umlaut bleibt erhalten. An den Stamm «gröss-» tritt «-ten».')]}]
+ ];
+ mountExam(pages,'exam-start',1);
+ mountExam(advanced,'exam-start-2',2);
+ function mountExam(pages,id,number){
+ const host=$('exam'), start=$(id);
+
  let answers=new Map(),current=0,finished=false;
  const groups=pages.map(([, ...items])=>items.flatMap(x=>x.fields));
  const weight=i=>i<3?2:1;
@@ -295,7 +331,7 @@ renderLandscape();
  }
  function home(){
   host.hidden=true;$('intro').hidden=false;
-  start.textContent=finished?'Auswertung öffnen →':'Probeprüfung fortsetzen →';start.focus();
+  start.textContent=finished?'Auswertung '+number+' öffnen →':'Prüfung '+number+' fortsetzen →';start.focus();
  }
  function open(){
   $('intro').hidden=true;host.hidden=false;
@@ -305,7 +341,7 @@ renderLandscape();
  function head(title,kicker){
   host.replaceChildren();
   const h=el('h2',title);h.tabIndex=-1;
-  host.append(el('p',kicker,'eyebrow'),h);
+  host.append(el('p',kicker.replace('Probeprüfung','Probeprüfung '+number),'eyebrow'),h);
   window.scrollTo(0,0);h.focus({preventScroll:true});
  }
  function filled(g){return g.filter(f=>answers.get(f)?.trim()).length}
@@ -359,6 +395,7 @@ renderLandscape();
    section.append(el('summary',title+' · '+scores[i]+'/'+possible[i]+' Punkte'));
    for(const item of items){
     section.append(el('p',item.sentence||item.context,'exam-sentence'));
+    if(item.instruction)section.append(el('p',item.instruction));
     for(const f of item.fields){
      const value=answers.get(f)||'';
      const {ok,message}=evaluateAnswer({...f,input:{value}});
@@ -370,5 +407,6 @@ renderLandscape();
    host.append(section);
   });
   host.append(btn('Neuen Versuch starten',()=>{answers.clear();finished=false;show(0)},'primary'),btn('Zur Lernlandschaft',home));
+ }
  }
 })();

@@ -21,6 +21,7 @@
 #exam summary{font-weight:700;cursor:pointer}
 #exam .exam-sentence{font-size:21px;font-weight:600;margin:18px 0 12px}
 #exam .feedback{overflow-wrap:anywhere}#exam select{min-width:0}
+.exam-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}.exam-picks>div{background:#fffef9;padding:16px;border-radius:14px;display:flex;flex-direction:column}.exam-picks h3{margin:0 0 8px}.exam-picks button{margin-top:auto}
 </style>
 </head>
 <body>
@@ -29,11 +30,14 @@
 <section id="intro">
 <h1>Deine Lernlandschaft</h1>
 <section id="probepruefung">
-<p class="eyebrow">8 Teile · ca. 10–15 Minuten</p>
-<h2>Probeprüfung</h2>
+<p class="eyebrow">Je 8 Teile · ca. 10–15 Minuten</p>
+<h2>Probeprüfungen</h2>
 <p>Pronomen und Fälle zählen doppelt (32 von 51 Punkten). Für jede weitere Antwort gibt es einen Punkt. Achte bei Texteingaben auf die Gross- und Kleinschreibung.</p>
 <p><strong>Lösungen und Erklärungen siehst du erst nach der Abgabe.</strong> Du kannst bis dahin alle Antworten ändern. Beim Neuladen geht der Versuch verloren.</p>
-<button class="primary" id="exam-start">Probeprüfung starten →</button>
+<div class="exam-picks">
+<div><h3>1 · Grundlagen</h3><p>Bestimme Formen und wende die Regeln in kurzen Sätzen an.</p><button class="primary" id="exam-start">Prüfung 1 starten →</button></div>
+<div id="probepruefung-2"><h3>2 · Vertiefung</h3><p>Unterscheide ähnliche Pronomen im Kontext und löse komplexere Verbformen auf.</p><button class="primary" id="exam-start-2">Prüfung 2 starten →</button></div>
+</div>
 </section>
 <section id="repetition" aria-labelledby="rep-title">
 <p class="eyebrow">Grammatik · 7 kurze Runden</p>
