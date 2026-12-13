@@ -6,7 +6,7 @@ Kurze, einzeln startbare Übungsserien mit Sofortkorrektur und Fehlererklärunge
 
 ## [Probeprüfung](https://patrickfischerksa.github.io/grammatik-kurz-klar/#probepruefung)
 
-[Probeprüfung 2 – Vertiefung](https://patrickfischerksa.github.io/grammatik-kurz-klar/#probepruefung-2) enthält eigene Aufgaben zu Kasuswechsel, Relativsätzen, mehrteiligen Verbformen und weiteren Lernzielen. Beide Versuche lassen sich unabhängig pausieren und auswerten.
+[Probeprüfung 2 – Vertiefung](https://patrickfischerksa.github.io/grammatik-kurz-klar/#probepruefung-2) enthält eigene Aufgaben zu Kasuswechsel, Relativsätzen, mehrteiligen Verbformen und weiteren Lernzielen. [Probeprüfung 3 – Anspruchsvoll](https://patrickfischerksa.github.io/grammatik-kurz-klar/#probepruefung-3) kombiniert sieben Pronomenarten mit der Fallbestimmung und prüft unter anderem verschachtelte Relativsätze, Futur II im Passiv und den Konjunktiv II der Vergangenheit im Passiv. Alle drei Versuche lassen sich unabhängig pausieren und auswerten.
 
 Jede Prüfung umfasst acht Teile mit 35 Antworten. Die ersten 16 Antworten zu Pronomen und Fällen zählen je zwei Punkte. Die 19 weiteren Antworten zählen je einen Punkt. Leere Felder zählen null. Vor Abgabe werden nur die ausgefüllten Felder gezählt. Nach Abgabe erscheinen Punktestand, Lösungen und Erklärungen. Pausieren funktioniert bis zum Neuladen der Seite.
 

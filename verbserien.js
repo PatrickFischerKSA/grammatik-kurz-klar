@@ -314,12 +314,43 @@ renderLandscape();
  {sentence:'Beim ___ des Textes entdeckte sie einen Fehler.',fields:[s('Passende Schreibung','Lesen',['lesen','Lesen'],'In «beim» stecken «bei» und der Artikel «dem». Der Infinitiv «lesen» wird hier als Nomen gebraucht. Deshalb heisst es «beim Lesen».')]},
  {sentence:'Bilde die verlangten Formen von «gross».',fields:[t('Deklination · trotz eines ___ Hindernisses','grossen','Nach «eines» erhält das Adjektiv im Genitiv Singular die Endung «-en».'),t('Komparativ','grösser','Bei der Steigerung wird «o» zu «ö».'),t('Superlativ mit «am»','am grössten','Der Umlaut bleibt erhalten. In «am grössten» folgt auf das doppelte «s» direkt das «t».')]}]
  ];
- mountExam(pages,'exam-start',1);
- mountExam(advanced,'exam-start-2',2);
- function mountExam(pages,id,number){
+ const challenge=[
+ ['Pronomen im Zusammenhang',
+ pair('Der Redaktion hat sie den Fehler schon gestern gemeldet.','sie','Personalpronomen','Das Wort «sie» steht für die Person, die den Fehler gemeldet hat.','Nominativ','Wer hat den Fehler gemeldet? Sie. Die Redaktion ist die Empfängerin der Meldung und steht im Dativ.'),
+ pair('Nach der Sitzung fragte sich die Redaktorin, ob der Bericht stimmte.','sich','Reflexivpronomen','Die Redaktorin richtet die Frage an sich selbst. Das Pronomen verweist auf das Subjekt zurück.','Akkusativ','Die Probe in der ersten Person lautet «Ich fragte mich, ob der Bericht stimmte.» Die Form «mich» zeigt den Akkusativ.'),
+ pair('Der Redaktorin war der Fehler aufgefallen, den sonst niemand bemerkt hatte.','niemand','Indefinitpronomen','Das Wort «niemand» bezeichnet hier keine bestimmte Person und schliesst alle anderen aus.','Nominativ','Wer hatte den Fehler bemerkt? Im Relativsatz ist «niemand» das Subjekt. Das Relativpronomen «den» ist das Akkusativobjekt.')],
+ ['Ähnliche Formen unterscheiden',
+ pair('Die Autorin fragt, wessen Namen die Redaktion im Artikel nennen darf.','wessen','Interrogativpronomen','Der Nebensatz gibt eine Frage wieder. Die direkte Frage wäre «Wessen Namen darf die Redaktion im Artikel nennen?»','Genitiv','Das Fragewort «wessen» fragt nach der Zugehörigkeit. Die ganze Gruppe «wessen Namen» ist dagegen das Akkusativobjekt zu «nennen».'),
+ pair('Die Autorin, deren Namen die Redaktion nennen darf, lebt in Bern.','deren','Relativpronomen','Das Pronomen leitet einen Relativsatz ein. Es bezieht sich auf die Autorin.','Genitiv','Wessen Namen darf die Redaktion nennen? Den Namen der Autorin. Das feminine Bezugswort im Singular verlangt hier die Genitivform «deren».'),
+ pair('Mit deinem Vorschlag bin ich einverstanden, mit ihrem noch nicht.','ihrem','Possessivpronomen','Die Form «ihrem» steht für «ihrem Vorschlag». Sie gibt an, von wem der Vorschlag stammt.','Dativ','Beide Vorschläge stehen nach «mit». Diese Präposition verlangt den Dativ, auch wenn das Nomen beim zweiten Mal wegfällt.')],
+ ['Bezug und Kasus im Relativsatz',
+ pair('Von den beiden Entwürfen bevorzugt die Jury diesen.','diesen','Demonstrativpronomen','Die Form «diesen» weist gezielt auf einen der beiden Entwürfe hin und ersetzt die Wortgruppe «diesen Entwurf».','Akkusativ','Wen oder was bevorzugt die Jury? Diesen Entwurf. Die Präposition «von» bestimmt nur den Fall von «den beiden Entwürfen».'),
+ {sentence:'Wir danken dem Fotografen, ___ uns die Bilder gezeigt hat, auf ___ die alte Brücke zu sehen ist.',instruction:'Ergänze je eine Form des Relativpronomens «der, die, das». Achte darauf, worauf sich jede Lücke bezieht.',fields:[
+ t('Erste Lücke','der','Wer hat uns die Bilder gezeigt? Der Fotograf. Im Hauptsatz verlangt «danken» den Dativ. Im ersten Relativsatz ist das Pronomen jedoch Subjekt und steht im Nominativ.'),
+ t('Zweite Lücke','denen','Wo ist die Brücke zu sehen? Auf den Bildern. Die Ortsangabe mit «auf» verlangt hier den Dativ. Das Bezugswort «Bilder» steht im Plural, deshalb passt «denen».')]}],
+ ['Verbgruppe im Text',verbProfile('Wenn die Ausstellung eröffnet wird, werdet ihr bereits über die Auswahl informiert worden sein.','2. Person','Plural','Futur II','Passiv',['Das Subjekt «ihr» bezeichnet die Angesprochenen. Dazu passt die zweite Person.','Mit «ihr» sind mehrere Personen gemeint. Die finite Form lautet «werdet».','Die Form «werdet» verbindet sich mit dem Infinitiv Perfekt Passiv «informiert worden sein». Bis zur Eröffnung wird euch jemand informiert haben.','Jemand wird euch informiert haben. In der Passivform «informiert worden sein» sind die Angesprochenen die Empfänger der Information.'])],
+ ['Zeitfolge und Verbformen',
+ {sentence:'Nachdem die Jury den Vorschlag ___, begann die Diskussion.',instruction:'Setze «ablehnen» im Plusquamperfekt ein. Schreibe nur die fehlenden Wörter in der Reihenfolge des Nebensatzes.',fields:[t('Verbgruppe','abgelehnt hatte','Die Ablehnung geschah vor dem Beginn der Diskussion. Im Nebensatz folgt «hatte» auf das Partizip II «abgelehnt».')]},
+ {sentence:'Bilde beide Partizipien von «beschreiben» ohne Adjektivendung.',fields:[t('Partizip Präsens (I)','beschreibend','An den Infinitiv «beschreiben» tritt ein «d». Der Stammvokal bleibt erhalten.'),t('Partizip Perfekt (II)','beschrieben','Die Vorsilbe «be-» ist untrennbar. Deshalb entfällt «ge-». Wie bei «geschrieben» wechselt «ei» zu «ie».')]},
+ {sentence:'Ergänze jeweils die fehlende Form von «empfehlen».',fields:[t('Präteritum · Die Fachleute ___ eine Änderung.','empfahlen','Im Präteritum wechselt der Stammvokal zu «a». Zum Plural «die Fachleute» gehört die Endung «-en».'),t('Imperativ Singular · ___ mir bitte ein Buch!','Empfiehl','Im Imperativ Singular wird aus «e» ein langes «ie». Die Form «Empfiehl» steht am Satzanfang.')]}],
+ ['Aktiv und Passiv mit zwei Objekten',
+ {sentence:'Die Schule hat den Gästen die Räume gezeigt.',instruction:'Bilde das Vorgangspassiv im gleichen Tempus. Beginne mit «Die Räume». Setze «den Gästen» direkt nach dem Hilfsverb und lass die handelnde Institution weg.',fields:[t('Ganzer Passivsatz','Die Räume sind den Gästen gezeigt worden.','Das Akkusativobjekt «die Räume» wird zum Subjekt im Plural. Der Dativ «den Gästen» bleibt erhalten. Das Perfekt im Passiv lautet «sind … gezeigt worden».')]},
+ {sentence:'Dem Kind war von der Lehrerin ein Buch empfohlen worden.',instruction:'Bilde den Aktivsatz im gleichen Tempus. Beginne mit «Die Lehrerin» und setze «dem Kind» vor «ein Buch».',fields:[t('Ganzer Aktivsatz','Die Lehrerin hatte dem Kind ein Buch empfohlen.','Die Lehrerin wird zum Subjekt. Aus «war empfohlen worden» wird im Plusquamperfekt Aktiv «hatte empfohlen». Das Kind bleibt im Dativ.')]}],
+ ['Indirekte Rede und irreale Vergangenheit',
+ {sentence:'«Ich bin rechtzeitig angekommen», sagt Liv. → Liv sagt, sie ___ rechtzeitig ___.',instruction:'Bilde den Konjunktiv I der Vergangenheit. Gib nur die zwei fehlenden Wörter in Satzreihenfolge ein, getrennt durch ein Leerzeichen.',fields:[t('Indirekte Rede','sei angekommen','Das Verb «ankommen» bildet das Perfekt mit «sein». Aus «ich bin angekommen» wird in der indirekten Rede «sie sei angekommen».')]},
+ {sentence:'Der Verlag lehnte das Buch ab. Wenn das Buch doch damals ___!',instruction:'Setze «veröffentlichen» ins Vorgangspassiv im Konjunktiv II der Vergangenheit. Schreibe nur die drei fehlenden Wörter in Satzreihenfolge.',fields:[t('Irrealer Wunsch','veröffentlicht worden wäre','Der Wunsch bezieht sich auf die Vergangenheit. Das Passiv braucht «worden». Im Nebensatz steht die Konjunktivform «wäre» ganz am Schluss.')]}],
+ ['Wortarten, Schreibung und Steigerung',
+ {sentence:'Obwohl es regnete, blieb die Tür offen.',fields:[s('Wortart von «Obwohl» im Wortartenmodell der Übungen','Partikel',['Pronomen','Partikel','Adjektiv'],'Das Wort «obwohl» leitet einen Nebensatz ein. Es ist eine unterordnende Konjunktion. Im Modell dieser Übungen zählen Konjunktionen zu den Partikeln.')]},
+ {sentence:'Wir rechnen mit nichts ___.',fields:[s('Passende Schreibung','Aussergewöhnlichem',['aussergewöhnlichem','Aussergewöhnlichem'],'Das Adjektiv steht hier für eine Sache und wird nominalisiert. Deshalb beginnt «Aussergewöhnlichem» mit einem grossen A. Die Präposition «mit» verlangt den Dativ.')]},
+ {sentence:'Bilde die verlangten Formen von «hoch».',fields:[t('Deklination im Positiv · bei ___ Tempo (ohne Artikel)','hohem','Die Präposition «bei» verlangt den Dativ. Ohne Artikel trägt das Adjektiv selbst die Endung «-em». Vor der Endung wird aus «hoch» der Stamm «hoh-».'),t('Komparativ','höher','Der Komparativ hat einen Umlaut und der Stamm verliert das «c». Die Form lautet «höher».'),t('Superlativ mit «am»','am höchsten','Im Superlativ bleibt das «ch» erhalten. Mit Umlaut und der Endung «-sten» ergibt sich «am höchsten».')]}]
+ ];
+ mountExam(pages,'exam-start',1,'wurden begrüsst');
+ mountExam(challenge,'exam-start-3',3,'werdet informiert worden sein');
+ mountExam(advanced,'exam-start-2',2,'waren vergeben worden');
+ function mountExam(pages,id,number,verbGroup){
  const host=$('exam'), start=$(id);
  const verb=pages[3][1];
- verb.instruction='Bestimme alle fünf Merkmale der Verbgruppe «'+(number===1?'wurden begrüsst':'waren vergeben worden')+'».';
+ verb.instruction='Bestimme alle fünf Merkmale der Verbgruppe «'+verbGroup+'».';
  const mark=f=>{
   const value=answers.get(f)||'';
   const result=evaluateAnswer({...f,input:{value}});
