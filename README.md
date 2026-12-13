@@ -48,7 +48,7 @@ Die neun Verbserien enthalten **26 Aufgabenseiten und 51 Einzeleingaben**. Die Z
 - Die Übersicht zeigt bearbeitete Serien und Treffer, ohne daraus einen dauerhaften Beherrschungsgrad abzuleiten.
 - Alle Ergebnisse bleiben nur bis zum Neuladen erhalten. Tipp für morgen: Regel aus dem Kopf erklären und einen eigenen Beispielsatz bilden.
 
-Freie Satzantworten haben bewusst enge, sichtbare Vorgaben (Satzanfang, Zeit, Nennung der handelnden Person). Gross-/Kleinschreibung, Leerraum, einfache Satzzeichen sowie ß/ss werden bei der Korrektur toleriert. Umlautunterschiede bleiben relevant. Bei «vom Gärtner» wird auch «von dem Gärtner» akzeptiert. Die Korrektur ist ein festgelegter Lösungsschlüssel, keine allgemeine KI-Bewertung beliebiger Formulierungen.
+Freie Satzantworten haben bewusst enge, sichtbare Vorgaben (Satzanfang, Zeit, Nennung der handelnden Person). Die Gross- und Kleinschreibung wird geprüft. Nur die Buchstabencodes für Wortarten dürfen gross oder klein eingegeben werden. Leerraum, einfache Satzzeichen sowie ß/ss werden bei der Korrektur toleriert. Umlautunterschiede bleiben relevant. Bei «vom Gärtner» wird auch «von dem Gärtner» akzeptiert. Die Korrektur ist ein festgelegter Lösungsschlüssel, keine allgemeine KI-Bewertung beliebiger Formulierungen.
 
 ## Bisherige Übungen
 
